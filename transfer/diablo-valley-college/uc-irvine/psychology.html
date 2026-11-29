@@ -37,6 +37,92 @@
     <h2>Course articulations</h2>
     <p>14 of 17 UC Irvine course requirements in this agreement have articulated Diablo Valley College courses.</p>
     <p>3 UC Irvine course requirement(s) have no articulated Diablo Valley College course (COGS 9B, SOC SCI 3A, COGS 10A + COGS 10B + COGS 10C).</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Diablo Valley College -&gt; UC Irvine Psychology, B.S.
+ASSIST agreement 2026-2027, published 2026-11-05
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+LPS 30 — Introduction to Symbolic Logic
+  PHILO 170
+  PHILO 170 Symbolic Logic (3.0 units)
+
+COGS 9A — Psychology Fundamentals
+  PSYC C1000 + PSYC 130
+  PSYC C1000 Introduction to Psychology (3.0 units)
+  PSYC 130 Introduction to Biological Psychology (3.0 units)
+
+COGS 9B — Psychology Fundamentals
+  No course articulated
+  This course must be taken at the university after transfer
+
+SOC SCI 3A — Computer-Based Research in the Social Sciences
+  No course articulated
+  This course must be taken at the university after transfer
+
+MATH 5A — Calculus for Life Sciences
+  MATH 182 or MATH 192
+  MATH 182 Calculus for Management, Life Science and Social Science I (4.0 units)
+  MATH 192 Analytic Geometry and Calculus I (5.0 units)
+
+MATH 3D — Elementary Differential Equations
+  MATH 294
+  MATH 294 Differential Equations (5.0 units)
+
+MATH 3A — Introduction to Linear Algebra
+  MATH 194
+  MATH 194 Linear Algebra (3.0 units)
+
+MATH 5B — Calculus for Life Sciences
+  MATH 193
+  MATH 193 Analytic Geometry and Calculus II (5.0 units)
+
+BIO SCI 93 — DNA to Organisms
+  BIOL 130
+  BIOL 130 Principles of Cellular and Molecular Biology (5.0 units)
+
+MATH 2A — Single-Variable Calculus
+  MATH 182 or MATH 192
+  MATH 182 Calculus for Management, Life Science and Social Science I (4.0 units)
+  MATH 192 Analytic Geometry and Calculus I (5.0 units)
+  Note: UC credit limitation applies; refer to UC-transferability list
+
+MATH 2B — Single-Variable Calculus
+  MATH 193
+  MATH 193 Analytic Geometry and Calculus II (5.0 units)
+
+BIO SCI 94 — Organisms to Ecosystems
+  BIOL 131
+  BIOL 131 Principles of Organismal Biology, Evolution, and Ecology (5.0 units)
+
+COGS 10A + COGS 10B + COGS 10C — Probability and Statistics in Psychology I; Probability and Statistics in Psychology II; Probability and Statistics in Psychology III
+  No course articulated
+  This course must be taken at the university after transfer
+
+PHYSICS 7C + PHYSICS 7LC + PHYSICS 7D + PHYSICS 7LD + PHYSICS 7E — Classical Physics; Classical Physics Laboratory; Classical Physics; Classical Physics Laboratory; Classical Physics
+  PHYS 130 + PHYS 230
+  PHYS 130 Physics for Engineers and Scientists A: Mechanics and Wave Motion (4.0 units)
+  PHYS 230 Physics for Engineers and Scientists B: Heat and Electro-Magnetism (4.0 units)
+
+CHEM 51A + CHEM 51B + CHEM 51LB + CHEM 51C + CHEM 51LC — Organic Chemistry; Organic Chemistry; Organic Chemistry Laboratory; Organic Chemistry; Organic Chemistry Laboratory
+  CHEM 226 + CHEM 227
+  CHEM 226 Organic Chemistry I (5.0 units)
+  CHEM 227 Organic Chemistry II (5.0 units)
+
+CHEM 1A + CHEM 1B + CHEM 1C + CHEM 1LC — General Chemistry; General Chemistry; General Chemistry; General Chemistry Laboratory
+  CHEM 120 + CHEM 121
+  CHEM 120 General College Chemistry I (5.0 units)
+  CHEM 121 General College Chemistry II (5.0 units)
+
+PHYSICS 3A + PHYSICS 3B + PHYSICS 3LB + PHYSICS 3C + PHYSICS 3LC — Basic Physics I; Basic Physics II; Basic Physics Laboratory II; Basic Physics III; Basic Physics Laboratory III
+  PHYS 120 + PHYS 121 + PHYS 124 + PHYS 125
+  PHYS 120 General College Physics I (4.0 units)
+  PHYS 121 General College Physics II (4.0 units)
+  PHYS 124 Calculus Supplement for Physics 120 (0.5 units)
+  PHYS 125 Calculus Supplement for Physics 121 (0.5 units)
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/diablo-valley-college/uc-irvine/psychology</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
       <thead><tr><th>UC Irvine course</th><th>Diablo Valley College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
@@ -80,11 +166,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
   <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>

@@ -36,6 +36,84 @@
   <section>
     <h2>Course articulations</h2>
     <p>11 of 11 UC Davis course requirements in this agreement have articulated Pasadena City College courses.</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Pasadena City College -&gt; UC Davis Computer Science B.S.
+ASSIST agreement 2025-2026, published 2026-05-12
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+MAT 021A — Calculus
+  MATH 005A or MATH 005AH
+  MATH 005A Single Variable Calculus I (5.0 units)
+  MATH 005AH Honors Single Variable Calculus I (5.0 units)
+  Note: Effective next fall, this articulation will be revised
+
+ECS 036C — Data Structures, Algorithms, &amp; Programming
+  CS 008 + CS 008L
+  CS 008 Fundamentals of Computer Science III (C++) with Data Structures (3.0 units)
+  CS 008L Fundamentals of Computer Science III (C++) with Data Structures Lab (1.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+
+ECS 036A — Programming &amp; Problem Solving
+  CS 002 or CS 003B or CS 003C
+  CS 002 Fundamentals of Computer Science I (4.0 units)
+  CS 003B Fundamentals of Computer Science (JAVA) (3.0 units)
+  CS 003C Fundamentals of Computer Science (Python) (3.0 units)
+  Note: CS 002: Course is articulated in more than one agreement but credit can only apply to one
+
+ECS 050 — Computer Organization &amp; Machine-Dependent Programming
+  CS 066
+  CS 066 Computer Architecture and Assembly Language Programming (3.0 units)
+  Note: Effective next fall, this articulation will be revised
+
+ECS 020 — Discrete Mathematics For Computer Science
+  CS 045 or MATH 022
+  CS 045 Discrete Structures with Computer Science Applications (4.0 units)
+  MATH 022 Discrete Mathematics (4.0 units)
+
+ECS 036B — Software Development &amp; Object-Oriented Programming in C++
+  CS 003A
+  CS 003A Fundamentals of Computer Science II (C++) (3.0 units)
+
+MAT 022A — Linear Algebra
+  MATH 010 or MATH 010H
+  MATH 010 Linear Algebra and Applications (4.0 units)
+  MATH 010H Honors Linear Algebra and Applications (4.0 units)
+
+MAT 021B + MAT 021C + MAT 021D — Calculus; Calculus; Vector Analysis
+  (MATH 005B + MATH 005C) or (MATH 005BE + MATH 005C) or (MATH 005BH + MATH 005C) or (MATH 005B + MATH 005CH) or (MATH 005BE + MATH 005CH) or (MATH 005BH + MATH 005CH)
+  MATH 005B Single Variable Calculus II (5.0 units)
+  MATH 005C Multivariable Calculus (5.0 units)
+  MATH 005BE Single Variable Calculus II with Embedded Support (5.5 units)
+  MATH 005BH Honors Single Variable Calculus II (5.0 units)
+  MATH 005CH Honors Multivariable Calculus (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+CHE 002A + CHE 002B + CHE 002C — General Chemistry; General Chemistry; General Chemistry
+  CHEM 001A + CHEM 001B
+  CHEM 001A General Chemistry and Chemical Analysis I (5.0 units)
+  CHEM 001B General Chemistry and Chemical Analysis II (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+BIS 002A + BIS 002B + BIS 002C — Introduction to Biology: Essentials of Life on Earth; Introduction to Biology: Principles of Ecology &amp; Evolution; Introduction to Biology: Biodiversity &amp; the Tree of Life
+  BIOL 010A + BIOL 010B
+  BIOL 010A Cellular Biology, Genetics and Evolution (5.0 units)
+  BIOL 010B The Diversity of Life on Earth: Structure, Function and Ecology (4.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+PHY 009A + PHY 009B + PHY 009C + PHY 009D — Classical Physics; Classical Physics; Classical Physics; Modern Physics
+  PHYS 008A + PHYS 008B + PHYS 008C
+  PHYS 008A Physics for Scientists and Engineers I: Mechanics (5.0 units)
+  PHYS 008B Physics for Scientists and Engineers II: Waves, Electricity &amp; Magnetism (5.0 units)
+  PHYS 008C Physics for Scientists and Engineers III: Thermodynamics, Optics, and Modern Physics (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/pasadena-city-college/uc-davis/computer-science</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
       <thead><tr><th>UC Davis course</th><th>Pasadena City College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
@@ -73,11 +151,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
   <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>
