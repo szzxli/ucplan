@@ -279,6 +279,95 @@ def requirement_row(block):
 
 
 # --------------------------------------------------------------------------
+# Copyable plain-text course list (agent-hq #156)
+# --------------------------------------------------------------------------
+
+DISCLAIMER = (
+    "Unofficial planning aid. UCPlan is not affiliated with the University of "
+    "California or ASSIST. Confirm every course against the official ASSIST "
+    "agreement before you rely on it. Nothing here guarantees admission."
+)
+
+
+def notes_text(block, all_codes):
+    """Plain-text ASSIST notes, verbatim (subset notes keep their course prefix)."""
+    lines = []
+    for text, codes in collect_notes(block):
+        if codes and set(codes) != set(all_codes):
+            lines.append(f"{', '.join(codes)}: {text}")
+        else:
+            lines.append(text)
+    return lines
+
+
+def requirement_text(block):
+    """One requirement as plain text, grouping and notes preserved."""
+    art = block.get("articulation", {}) or {}
+    sa = art.get("sendingArticulation", {}) or {}
+    uc_code, uc_title = uc_label(block)
+    lines = [f"{uc_code} — {uc_title}" if uc_title else uc_code]
+    groups = [i for i in (sa.get("items") or []) if i.get("type") != "Advisement"]
+    denied = sa.get("deniedCourses") or []
+    if not groups:
+        lines.append("  No course articulated")
+        noart = sa.get("noArticulationReason")
+        if noart and noart.strip().lower() != "no course articulated":
+            lines.append(f"  {noart.strip()}")
+        for note in notes_text(block, []):
+            lines.append(f"  Note: {note}")
+        if denied:
+            codes = ", ".join(course_code(d) for d in denied if isinstance(d, dict))
+            lines.append(f"  Course(s) denied: {codes}")
+        return "\n".join(lines)
+    lines.append(f"  {render_sending(sa)}")
+    seen = []
+    for g in sorted(groups, key=lambda g: g.get("position", 0)):
+        for c in sorted(g.get("items") or [], key=lambda c: c.get("position", 0)):
+            code = course_code(c)
+            if code not in [s[0] for s in seen]:
+                seen.append((code, (c.get("courseTitle") or "").strip(), course_units(c)))
+    for code, title, units in seen:
+        detail = f"  {code} {title}".rstrip()
+        if units:
+            detail += f" ({units} units)"
+        lines.append(detail)
+    for note in notes_text(block, [s[0] for s in seen]):
+        lines.append(f"  Note: {note}")
+    if denied:
+        codes = ", ".join(course_code(d) for d in denied if isinstance(d, dict))
+        lines.append(f"  Course(s) denied: {codes}")
+    return "\n".join(lines)
+
+
+def page_url_for(path):
+    rel = path.relative_to(ROOT)
+    return "https://ucplan.org/" + "/".join(rel.with_suffix("").parts)
+
+
+def copy_payload(meta, arts, published, page_url):
+    """Plain-text course list for the Copy control: grouped rows, verbatim
+    notes, disclaimer, and the page URL."""
+    header = (
+        f"{meta['cc']} -> {meta['uc']} {meta['major']}\n"
+        f"ASSIST agreement {meta['year']}, published {published}\n"
+        "Courses joined by + must all be taken; courses joined by or are alternatives."
+    )
+    body = "\n\n".join(requirement_text(block) for block in arts)
+    return f"{header}\n\n{body}\n\n{DISCLAIMER}\nSource: {page_url}"
+
+
+COPY_SCRIPT = """<script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>"""
+
+# Ref allow-list copies that must stay in sync (ref.js, page loaders,
+# privacy footer text). The generator keeps transfer pages in sync on
+# every regeneration; root pages, ref.js, and lang files are edited to match.
+REF_OLD_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio"]'
+REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"]'
+REF_OLD_PRIVACY = "(?ref=reddit, transfer-center, seo, x, or x-bio)"
+REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy)"
+
+
+# --------------------------------------------------------------------------
 # ASSIST fetching (cached, polite)
 # --------------------------------------------------------------------------
 
@@ -387,9 +476,16 @@ def render_page(path, data):
     if noart_codes:
         counts += f"\n    <p>{len(noart_codes)} {esc(meta['uc'])} course requirement(s) have no articulated {esc(meta['cc'])} course ({esc(', '.join(noart_codes))}).</p>"
     trs = "\n".join(f"    <tr><td>{uc}</td><td>{cc}</td><td>{notes}</td></tr>" for uc, cc, notes in rows)
+    payload = copy_payload(meta, arts, published, page_url_for(path))
+    copy_control = (
+        '    <p><button type="button" id="copy-course-list">Copy course list</button></p>\n'
+        f'    <textarea id="copy-course-list-text" hidden readonly>{esc(payload)}</textarea>\n'
+        f"    {COPY_SCRIPT}\n"
+    )
     table = (
         counts + "\n"
-        '    <table class="data">\n'
+        + copy_control
+        + '    <table class="data">\n'
         f"      <thead><tr><th>{esc(meta['uc'])} course</th><th>{esc(meta['cc'])} courses</th><th>ASSIST notes</th></tr></thead>\n"
         "      <tbody>\n" + trs + "\n      </tbody>\n    </table>"
     )
@@ -402,6 +498,7 @@ def render_page(path, data):
     )
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"published \d{4}-\d{2}-\d{2}", f"published {published}", text)
+    text = text.replace(REF_OLD_ARRAY, REF_NEW_ARRAY).replace(REF_OLD_PRIVACY, REF_NEW_PRIVACY)
     text, n1 = re.subn(
         r"(<h2>Course articulations</h2>).*?(</section>)",
         lambda m: m.group(1) + "\n    " + table + "\n  " + m.group(2),
