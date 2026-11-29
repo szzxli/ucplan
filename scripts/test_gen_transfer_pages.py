@@ -153,5 +153,63 @@ class RowTest(unittest.TestCase):
         self.assertEqual(notes, "This course must be taken at the university after transfer")
 
 
+class CopyPayloadTest(unittest.TestCase):
+    def math_block(self):
+        return {
+            "articulation": {
+                "course": course("MATH", "51"),
+                "sendingArticulation": {
+                    "items": [
+                        group(0, "And", [course("MATH", "1A"), course("MATH", "1B")]),
+                        group(1, "And", [course("MATH", "1AH"), course("MATH", "1BH")]),
+                    ],
+                    "courseGroupConjunctions": [conj(0, 1, "Or")],
+                },
+            },
+            "receivingAttributes": {},
+        }
+
+    def test_payload_keeps_grouping(self):
+        text = g.requirement_text(self.math_block())
+        self.assertIn("(MATH 1A + MATH 1B) or (MATH 1AH + MATH 1BH)", text)
+        self.assertIn("MATH 51", text)
+        self.assertIn("(4.0 units)", text)
+
+    def test_payload_keeps_notes_verbatim(self):
+        note = "Must complete an additional university course after transfer to satisfy this requirement"
+        b = {
+            "articulation": {
+                "course": course("COMPSCI", "61B"),
+                "sendingArticulation": {"items": [group(0, "And", [course("CIS", "26B", [note])])], "courseGroupConjunctions": []},
+            },
+            "receivingAttributes": {},
+        }
+        self.assertIn(f"Note: {note}", g.requirement_text(b))
+
+    def test_payload_disclaimer_and_url(self):
+        meta = {"cc": "De Anza College", "uc": "UC Berkeley", "major": "Computer Science", "year": "2026-2027"}
+        payload = g.copy_payload(meta, [self.math_block()], "2026-11-20", "https://ucplan.org/transfer/de-anza-college/uc-berkeley/computer-science")
+        self.assertIn("not affiliated with the University of California or ASSIST", payload)
+        self.assertIn("official ASSIST agreement", payload)
+        self.assertIn("Nothing here guarantees admission.", payload)
+        self.assertTrue(payload.endswith("Source: https://ucplan.org/transfer/de-anza-college/uc-berkeley/computer-science"))
+
+    def test_payload_no_articulation(self):
+        b = {
+            "articulation": {
+                "course": course("COMPSCI", "70"),
+                "sendingArticulation": {
+                    "items": [],
+                    "deniedCourses": [],
+                    "noArticulationReason": "This course must be taken at the university after transfer",
+                },
+            },
+            "receivingAttributes": {},
+        }
+        text = g.requirement_text(b)
+        self.assertIn("No course articulated", text)
+        self.assertIn("This course must be taken at the university after transfer", text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
