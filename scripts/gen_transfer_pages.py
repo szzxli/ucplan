@@ -455,6 +455,20 @@ def page_meta(path):
     return {"cc": cc, "uc": uc, "major": uc_major[len(uc) + 1:], "year": year}
 
 
+TOOL_BASE = "https://szzxli.github.io/transfer-os/mobile/www/compare.html"
+
+
+def tool_url(meta):
+    """Transfer-OS comparison link carrying this page's college, major and UC."""
+    q = urllib.parse.urlencode({
+        "cc_name": meta["cc"],
+        "major_query": meta["major"],
+        "targets": meta["uc"],
+        "autorun": "1",
+    })
+    return TOOL_BASE + "?" + q
+
+
 def render_page(path, data):
     meta = page_meta(path)
     result = data.get("result", {}) or {}
@@ -498,6 +512,13 @@ def render_page(path, data):
     )
     text = path.read_text(encoding="utf-8")
     text = re.sub(r"published \d{4}-\d{2}-\d{2}", f"published {published}", text)
+    text, n_tool = re.subn(
+        r'href="' + re.escape(TOOL_BASE) + r'(\?[^"]*)?"',
+        'href="' + tool_url(meta).replace("&", "&amp;") + '"',
+        text, count=1,
+    )
+    if n_tool != 1:
+        raise RuntimeError(f"tool link rewrite failed for {path}")
     text = text.replace(REF_OLD_ARRAY, REF_NEW_ARRAY).replace(REF_OLD_PRIVACY, REF_NEW_PRIVACY)
     text, n1 = re.subn(
         r"(<h2>Course articulations</h2>).*?(</section>)",
