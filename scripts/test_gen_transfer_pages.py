@@ -211,5 +211,15 @@ class CopyPayloadTest(unittest.TestCase):
         self.assertIn("This course must be taken at the university after transfer", text)
 
 
+class ToolUrlTest(unittest.TestCase):
+    def test_tool_url_carries_page_params(self):
+        url = g.tool_url({"cc": "De Anza College", "uc": "UC Berkeley", "major": "Computer Science, B.A."})
+        self.assertTrue(url.startswith("https://szzxli.github.io/transfer-os/mobile/www/compare.html?"))
+        self.assertIn("cc_name=De+Anza+College", url)
+        self.assertIn("major_query=Computer+Science%2C+B.A.", url)
+        self.assertIn("targets=UC+Berkeley", url)
+        self.assertIn("autorun=1", url)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
