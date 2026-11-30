@@ -361,8 +361,8 @@ COPY_SCRIPT = """<script>(function(){var b=document.getElementById('copy-course-
 # Ref allow-list copies that must stay in sync (ref.js, page loaders,
 # privacy footer text). The generator keeps transfer pages in sync on
 # every regeneration; root pages, ref.js, and lang files are edited to match.
-REF_OLD_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio"]'
-REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"]'
+REF_OLD_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"]'
+REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"]'
 REF_OLD_PRIVACY = "(?ref=reddit, transfer-center, seo, x, or x-bio)"
 REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy)"
 
