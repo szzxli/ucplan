@@ -37,9 +37,35 @@
     return ys;
   }
 
+  var TOOL_BASE = 'https://szzxli.github.io/transfer-os/mobile/www/compare.html';
+  function updateToolLink() {
+    var links = document.querySelectorAll('a[href^="https://szzxli.github.io/transfer-os/mobile/www/"]');
+    if (!links.length || !cov) { return; }
+    var href = TOOL_BASE;
+    if (sel.value !== '') {
+      var idx = parseInt(sel.value, 10);
+      var q = inp.value.trim().toLowerCase();
+      if (q) {
+        for (var i = 0; i < cov.ucs.length; i++) {
+          var hits = cov.ucs[i].majors.filter(function (m) {
+            return m.name.toLowerCase().indexOf(q) !== -1 && yearsFor(m, idx).length > 0;
+          });
+          if (hits.length) {
+            href = TOOL_BASE + '?cc_name=' + encodeURIComponent(cov.colleges[idx])
+              + '&major_query=' + encodeURIComponent(hits[0].name)
+              + '&targets=' + encodeURIComponent(cov.ucs[i].name) + '&autorun=1';
+            break;
+          }
+        }
+      }
+    }
+    links.forEach(function (a) { a.setAttribute('href', href); });
+  }
+
   function render() {
     out.textContent = '';
     if (!cov) { return; }
+    updateToolLink();
     if (sel.value === '') {
       out.appendChild(el('p', t('index.cov.pick'), 'hint'));
       return;
