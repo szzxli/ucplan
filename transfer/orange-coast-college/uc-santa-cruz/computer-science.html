@@ -22,7 +22,8 @@
   <a class="brand" href="/"><img src="/logo.svg" alt="UCPlan" class="brand-logo"></a>
   <nav>
     <a href="/transfer-os">Transfer-OS</a>
-    <a href="/uc-course">UC Course Planner</a>
+    <a href="/coverage">Coverage</a>
+    <a href="/uc-course">After you transfer</a>
     <a href="/#faq">FAQ</a>
     <a href="/#support">Support</a>
   </nav>
@@ -34,44 +35,87 @@
   </section>
   <section>
     <h2>Course articulations</h2>
-    <p>19 articulated course pair(s) in this agreement.</p>
+    <p>9 of 9 UC Santa Cruz course requirements in this agreement have articulated Orange Coast College courses.</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Orange Coast College -&gt; UC Santa Cruz Computer Science B.S.
+ASSIST agreement 2026-2027, published 2026-10-26
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+AM 10 — Linear Algebra for Engineers
+  MATH A235 or MATH A285 or MATH A285H
+  MATH A235 Applied Linear Algebra (3.0 units)
+  MATH A285 Introduction to Linear Algebra and Differential Equations (5.0 units)
+  MATH A285H Introduction to Linear Algebra and Differential Equations Honors (6.0 units)
+
+MATH 21 — Linear Algebra
+  MATH A235 or MATH A285 or MATH A285H
+  MATH A235 Applied Linear Algebra (3.0 units)
+  MATH A285 Introduction to Linear Algebra and Differential Equations (5.0 units)
+  MATH A285H Introduction to Linear Algebra and Differential Equations Honors (6.0 units)
+
+AM 30 — Multivariate Calculus for Engineers
+  MATH A280 or MATH A280H
+  MATH A280 Calculus 3 (5.0 units)
+  MATH A280H Calculus 3 Honors (6.0 units)
+
+MATH 23A — Vector Calculus
+  MATH A280 or MATH A280H
+  MATH A280 Calculus 3 (5.0 units)
+  MATH A280H Calculus 3 Honors (6.0 units)
+
+MATH 19A — Calculus for Science, Engineering, and Mathematics
+  MATH A180 or MATH A180H
+  MATH A180 Calculus 1 (5.0 units)
+  MATH A180H Calculus 1 Honors (5.0 units)
+
+MATH 19B — Calculus for Science, Engineering, and Mathematics
+  MATH A185 or MATH A185H
+  MATH A185 Calculus 2 (5.0 units)
+  MATH A185H Calculus 2 Honors (5.0 units)
+
+CSE 12 — Computer Systems and Assembly Language and Lab
+  CS A216
+  CS A216 Computer Architecture (4.0 units)
+
+CSE 16 — Applied Discrete Mathematics
+  MATH A230 or (CS A257 + CS A262)
+  MATH A230 Introduction to Discrete Mathematics (5.0 units)
+  CS A257 Boolean Algebra and Logic (3.0 units)
+  CS A262 Discrete Structures (3.0 units)
+
+CSE 30 — Programming Abstractions: Python
+  CS A200
+  CS A200 Data Structures (4.0 units)
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/orange-coast-college/uc-santa-cruz/computer-science</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
-      <thead><tr><th>Orange Coast College course</th><th>Units</th><th>UC Santa Cruz course</th></tr></thead>
+      <thead><tr><th>UC Santa Cruz course</th><th>Orange Coast College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
-    <tr><td><strong>CS A200</strong><br>Data Structures</td><td>4.0</td><td><strong>CSE 30</strong><br>Programming Abstractions: Python</td></tr>
-    <tr><td><strong>CS A216</strong><br>Computer Architecture</td><td>4.0</td><td><strong>CSE 12</strong><br>Computer Systems and Assembly Language and Lab</td></tr>
-    <tr><td><strong>CS A257</strong><br>Boolean Algebra and Logic</td><td>3.0</td><td><strong>CSE 16</strong><br>Applied Discrete Mathematics</td></tr>
-    <tr><td><strong>CS A262</strong><br>Discrete Structures</td><td>3.0</td><td><strong>CSE 16</strong><br>Applied Discrete Mathematics</td></tr>
-    <tr><td><strong>MATH A180</strong><br>Calculus 1</td><td>5.0</td><td><strong>MATH 19A</strong><br>Calculus for Science, Engineering, and Mathematics</td></tr>
-    <tr><td><strong>MATH A180H</strong><br>Calculus 1 Honors</td><td>5.0</td><td><strong>MATH 19A</strong><br>Calculus for Science, Engineering, and Mathematics</td></tr>
-    <tr><td><strong>MATH A185</strong><br>Calculus 2</td><td>5.0</td><td><strong>MATH 19B</strong><br>Calculus for Science, Engineering, and Mathematics</td></tr>
-    <tr><td><strong>MATH A185H</strong><br>Calculus 2 Honors</td><td>5.0</td><td><strong>MATH 19B</strong><br>Calculus for Science, Engineering, and Mathematics</td></tr>
-    <tr><td><strong>MATH A230</strong><br>Introduction to Discrete Mathematics</td><td>5.0</td><td><strong>CSE 16</strong><br>Applied Discrete Mathematics</td></tr>
-    <tr><td><strong>MATH A235</strong><br>Applied Linear Algebra</td><td>3.0</td><td><strong>AM 10</strong><br>Linear Algebra for Engineers</td></tr>
-    <tr><td><strong>MATH A235</strong><br>Applied Linear Algebra</td><td>3.0</td><td><strong>MATH 21</strong><br>Linear Algebra</td></tr>
-    <tr><td><strong>MATH A280</strong><br>Calculus 3</td><td>5.0</td><td><strong>AM 30</strong><br>Multivariate Calculus for Engineers</td></tr>
-    <tr><td><strong>MATH A280</strong><br>Calculus 3</td><td>5.0</td><td><strong>MATH 23A</strong><br>Vector Calculus</td></tr>
-    <tr><td><strong>MATH A280H</strong><br>Calculus 3 Honors</td><td>6.0</td><td><strong>AM 30</strong><br>Multivariate Calculus for Engineers</td></tr>
-    <tr><td><strong>MATH A280H</strong><br>Calculus 3 Honors</td><td>6.0</td><td><strong>MATH 23A</strong><br>Vector Calculus</td></tr>
-    <tr><td><strong>MATH A285</strong><br>Introduction to Linear Algebra and Differential Equations</td><td>5.0</td><td><strong>AM 10</strong><br>Linear Algebra for Engineers</td></tr>
-    <tr><td><strong>MATH A285</strong><br>Introduction to Linear Algebra and Differential Equations</td><td>5.0</td><td><strong>MATH 21</strong><br>Linear Algebra</td></tr>
-    <tr><td><strong>MATH A285H</strong><br>Introduction to Linear Algebra and Differential Equations Honors</td><td>6.0</td><td><strong>AM 10</strong><br>Linear Algebra for Engineers</td></tr>
-    <tr><td><strong>MATH A285H</strong><br>Introduction to Linear Algebra and Differential Equations Honors</td><td>6.0</td><td><strong>MATH 21</strong><br>Linear Algebra</td></tr>
+    <tr><td><strong>AM 10</strong><br>Linear Algebra for Engineers</td><td><strong>MATH A235 or MATH A285 or MATH A285H</strong><br><strong>MATH A235</strong> Applied Linear Algebra (3.0 units)<br><strong>MATH A285</strong> Introduction to Linear Algebra and Differential Equations (5.0 units)<br><strong>MATH A285H</strong> Introduction to Linear Algebra and Differential Equations Honors (6.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 21</strong><br>Linear Algebra</td><td><strong>MATH A235 or MATH A285 or MATH A285H</strong><br><strong>MATH A235</strong> Applied Linear Algebra (3.0 units)<br><strong>MATH A285</strong> Introduction to Linear Algebra and Differential Equations (5.0 units)<br><strong>MATH A285H</strong> Introduction to Linear Algebra and Differential Equations Honors (6.0 units)</td><td></td></tr>
+    <tr><td><strong>AM 30</strong><br>Multivariate Calculus for Engineers</td><td><strong>MATH A280 or MATH A280H</strong><br><strong>MATH A280</strong> Calculus 3 (5.0 units)<br><strong>MATH A280H</strong> Calculus 3 Honors (6.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 23A</strong><br>Vector Calculus</td><td><strong>MATH A280 or MATH A280H</strong><br><strong>MATH A280</strong> Calculus 3 (5.0 units)<br><strong>MATH A280H</strong> Calculus 3 Honors (6.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 19A</strong><br>Calculus for Science, Engineering, and Mathematics</td><td><strong>MATH A180 or MATH A180H</strong><br><strong>MATH A180</strong> Calculus 1 (5.0 units)<br><strong>MATH A180H</strong> Calculus 1 Honors (5.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 19B</strong><br>Calculus for Science, Engineering, and Mathematics</td><td><strong>MATH A185 or MATH A185H</strong><br><strong>MATH A185</strong> Calculus 2 (5.0 units)<br><strong>MATH A185H</strong> Calculus 2 Honors (5.0 units)</td><td></td></tr>
+    <tr><td><strong>CSE 12</strong><br>Computer Systems and Assembly Language and Lab</td><td><strong>CS A216</strong><br><strong>CS A216</strong> Computer Architecture (4.0 units)</td><td></td></tr>
+    <tr><td><strong>CSE 16</strong><br>Applied Discrete Mathematics</td><td><strong>MATH A230 or (CS A257 + CS A262)</strong><br><strong>MATH A230</strong> Introduction to Discrete Mathematics (5.0 units)<br><strong>CS A257</strong> Boolean Algebra and Logic (3.0 units)<br><strong>CS A262</strong> Discrete Structures (3.0 units)</td><td></td></tr>
+    <tr><td><strong>CSE 30</strong><br>Programming Abstractions: Python</td><td><strong>CS A200</strong><br><strong>CS A200</strong> Data Structures (4.0 units)</td><td></td></tr>
       </tbody>
     </table>
   </section>
   <section>
     <h2>How to read this table</h2>
     <ul>
-      <li>Each row is one course-to-course articulation from the ASSIST agreement. A community college course can appear in more than one row — taking it once covers each UC course listed.</li>
-      <li>“—” in the UC Santa Cruz column means the Orange Coast College course satisfies a requirement without a single one-to-one UC course code in this agreement.</li>
-      <li>Some requirements are satisfied by a sequence of courses or by one of several options. The agreement itself states the exact combination — check it on ASSIST.</li>
-      <li>This page is a planning reference, not an admission decision. Completion of these courses does not guarantee admission.</li>
+      <li>Each row is one UC Santa Cruz course requirement. Orange Coast College courses joined by + must all be taken; courses joined by or are alternatives. Parentheses group courses that belong together.</li>
+      <li>Notes are quoted from the ASSIST agreement. A note can change what a course satisfies — read it before you plan around the row.</li>
+      <li>This page is a planning reference, not an admission decision.</li>
     </ul>
   </section>
   <section>
     <h2>Check your own courses</h2>
-    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html">Transfer-OS course comparison</a>. Then lay them out semester by semester in the <a href="/uc-course">UC Course Planner</a>.</p>
+    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html?cc_name=Orange+Coast+College&amp;major_query=Computer+Science+B.S.&amp;targets=UC+Santa+Cruz&amp;autorun=1">Transfer-OS course comparison</a>. After you transfer to a UC, you can plan your remaining semesters in the <a href="/uc-course">UC Course Planner</a>.</p>
     <p><a href="/">← Back to UCPlan home</a></p>
   </section>
   <section>
@@ -81,11 +125,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
-  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/uc-course">UC Course Planner</a></p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
+  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>

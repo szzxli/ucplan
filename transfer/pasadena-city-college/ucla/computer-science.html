@@ -22,7 +22,8 @@
   <a class="brand" href="/"><img src="/logo.svg" alt="UCPlan" class="brand-logo"></a>
   <nav>
     <a href="/transfer-os">Transfer-OS</a>
-    <a href="/uc-course">UC Course Planner</a>
+    <a href="/coverage">Coverage</a>
+    <a href="/uc-course">After you transfer</a>
     <a href="/#faq">FAQ</a>
     <a href="/#support">Support</a>
   </nav>
@@ -34,62 +35,133 @@
   </section>
   <section>
     <h2>Course articulations</h2>
-    <p>37 articulated course pair(s) in this agreement.</p>
+    <p>16 of 16 UCLA course requirements in this agreement have articulated Pasadena City College courses.</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Pasadena City College -&gt; UCLA Computer Science/B.S.
+ASSIST agreement 2025-2026, published 2026-02-10
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+MATH 31A — Differential and Integral Calculus
+  MATH 005A or MATH 005AH or MATH 005AE
+  MATH 005A Single Variable Calculus I (5.0 units)
+  MATH 005AH Honors Single Variable Calculus I (5.0 units)
+  MATH 005AE Single Variable Calculus I with Embedded Support (5.5 units)
+
+MATH 31B — Integration and Infinite Series
+  MATH 005B or MATH 005BH or MATH 005BE
+  MATH 005B Single Variable Calculus II (5.0 units)
+  MATH 005BH Honors Single Variable Calculus II (5.0 units)
+  MATH 005BE Single Variable Calculus II with Embedded Support (5.5 units)
+
+MATH 32A — Calculus of Several Variables
+  MATH 005C or MATH 005CH
+  MATH 005C Multivariable Calculus (5.0 units)
+  MATH 005CH Honors Multivariable Calculus (5.0 units)
+
+MATH 32B — Calculus of Several Variables
+  MATH 005C or MATH 005CH
+  MATH 005C Multivariable Calculus (5.0 units)
+  MATH 005CH Honors Multivariable Calculus (5.0 units)
+
+MATH 33A — Linear Algebra and Applications
+  MATH 010 or MATH 010H
+  MATH 010 Linear Algebra and Applications (4.0 units)
+  MATH 010H Honors Linear Algebra and Applications (4.0 units)
+
+MATH 33B — Differential Equations
+  MATH 055 or MATH 055H
+  MATH 055 Differential Equations (4.0 units)
+  MATH 055H Honors Differential Equations (4.0 units)
+
+MATH 61 — Introduction to Discrete Structures
+  MATH 022
+  MATH 022 Discrete Mathematics (4.0 units)
+
+ENGCOMP 3 — English Composition, Rhetoric, and Language
+  ENGL C1000 or ENGL C1000H
+  ENGL C1000 Academic Reading and Writing (4.0 units)
+  ENGL C1000H Academic Reading and Writing - Honors (4.0 units)
+
+COM SCI 31 — Introduction to Computer Science I
+  CS 003A + CS 003AL
+  CS 003A Fundamentals of Computer Science II (C++) (3.0 units)
+  CS 003AL Fundamentals of Computer Science II (C++) Lab (1.0 units)
+
+COM SCI 32 — Introduction to Computer Science II
+  CS 008 + CS 008L
+  CS 008 Fundamentals of Computer Science III (C++) with Data Structures (3.0 units)
+  CS 008L Fundamentals of Computer Science III (C++) with Data Structures Lab (1.0 units)
+
+COM SCI 33 — Introduction to Computer Organization
+  CS 066 + CS 066L
+  CS 066 Computer Architecture and Assembly Language Programming (3.0 units)
+  CS 066L Computer Architecture and Assembly Language Programming Lab (1.0 units)
+
+COM SCI M51A — Logic Design of Digital Systems
+  CS 006
+  CS 006 Introduction to Applied Logic Design (4.0 units)
+
+EC ENGR M16 — Logic Design of Digital Systems
+  CS 006
+  CS 006 Introduction to Applied Logic Design (4.0 units)
+
+English composition courses
+  ENGL 001B or ENGL 001BH or ENGL C1001 or ENGL C1001H or PHIL 025 or PHIL 025H or PHSC 002
+  ENGL 001B Reading and Composition (4.0 units)
+  ENGL 001BH Honors Reading and Composition (4.0 units)
+  ENGL C1001 Critical Thinking and Writing (4.0 units)
+  ENGL C1001H Critical Thinking and Writing - Honors (4.0 units)
+  PHIL 025 Introduction to Critical Thinking (3.0 units)
+  PHIL 025H Honors Critical Thinking (3.0 units)
+  PHSC 002 Scientific Method as Critical Thinking (3.0 units)
+
+Computer programming courses: C++ preferred
+  CS 002 or CS 003A
+  CS 002 Fundamentals of Computer Science I (4.0 units)
+  CS 003A Fundamentals of Computer Science II (C++) (3.0 units)
+
+PHYSICS 1A + PHYSICS 1B + PHYSICS 1C + PHYSICS 4AL + PHYSICS 4BL — Physics for Scientists and Engineers: Mechanics; Physics for Scientists and Engineers: Oscillations, Waves, Electric and Magnetic Fields; Physics for Scientists and Engineers: Electrodynamics, Optics, and Special Relativity; Physics Laboratory for Scientists and Engineers: Mechanics; Physics Laboratory for Scientists and Engineers: Electricity and Magnetism
+  PHYS 008A + PHYS 008B + PHYS 008C
+  PHYS 008A Physics for Scientists and Engineers I: Mechanics (5.0 units)
+  PHYS 008B Physics for Scientists and Engineers II: Waves, Electricity &amp; Magnetism (5.0 units)
+  PHYS 008C Physics for Scientists and Engineers III: Thermodynamics, Optics, and Modern Physics (5.0 units)
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/pasadena-city-college/ucla/computer-science</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
-      <thead><tr><th>Pasadena City College course</th><th>Units</th><th>UCLA course</th></tr></thead>
+      <thead><tr><th>UCLA course</th><th>Pasadena City College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
-    <tr><td><strong>CS 002</strong><br>Fundamentals of Computer Science I</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>CS 003A</strong><br>Fundamentals of Computer Science II (C++)</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>CS 003A</strong><br>Fundamentals of Computer Science II (C++)</td><td>3.0</td><td><strong>COM SCI 31</strong><br>Introduction to Computer Science I</td></tr>
-    <tr><td><strong>CS 003AL</strong><br>Fundamentals of Computer Science II (C++) Lab</td><td>1.0</td><td><strong>COM SCI 31</strong><br>Introduction to Computer Science I</td></tr>
-    <tr><td><strong>CS 006</strong><br>Introduction to Applied Logic Design</td><td>4.0</td><td><strong>COM SCI M51A</strong><br>Logic Design of Digital Systems</td></tr>
-    <tr><td><strong>CS 006</strong><br>Introduction to Applied Logic Design</td><td>4.0</td><td><strong>EC ENGR M16</strong><br>Logic Design of Digital Systems</td></tr>
-    <tr><td><strong>CS 008</strong><br>Fundamentals of Computer Science III (C++) with Data Structures</td><td>3.0</td><td><strong>COM SCI 32</strong><br>Introduction to Computer Science II</td></tr>
-    <tr><td><strong>CS 008L</strong><br>Fundamentals of Computer Science III (C++) with Data Structures Lab</td><td>1.0</td><td><strong>COM SCI 32</strong><br>Introduction to Computer Science II</td></tr>
-    <tr><td><strong>CS 066</strong><br>Computer Architecture and Assembly Language Programming</td><td>3.0</td><td><strong>COM SCI 33</strong><br>Introduction to Computer Organization</td></tr>
-    <tr><td><strong>CS 066L</strong><br>Computer Architecture and Assembly Language Programming Lab</td><td>1.0</td><td><strong>COM SCI 33</strong><br>Introduction to Computer Organization</td></tr>
-    <tr><td><strong>ENGL 001B</strong><br>Reading and Composition</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>ENGL 001BH</strong><br>Honors Reading and Composition</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>ENGL C1000</strong><br>Academic Reading and Writing</td><td>4.0</td><td><strong>ENGCOMP 3</strong><br>English Composition, Rhetoric, and Language</td></tr>
-    <tr><td><strong>ENGL C1000H</strong><br>Academic Reading and Writing - Honors</td><td>4.0</td><td><strong>ENGCOMP 3</strong><br>English Composition, Rhetoric, and Language</td></tr>
-    <tr><td><strong>ENGL C1001</strong><br>Critical Thinking and Writing</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>ENGL C1001H</strong><br>Critical Thinking and Writing - Honors</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>MATH 005A</strong><br>Single Variable Calculus I</td><td>5.0</td><td><strong>MATH 31A</strong><br>Differential and Integral Calculus</td></tr>
-    <tr><td><strong>MATH 005AE</strong><br>Single Variable Calculus I with Embedded Support</td><td>5.5</td><td><strong>MATH 31A</strong><br>Differential and Integral Calculus</td></tr>
-    <tr><td><strong>MATH 005AH</strong><br>Honors Single Variable Calculus I</td><td>5.0</td><td><strong>MATH 31A</strong><br>Differential and Integral Calculus</td></tr>
-    <tr><td><strong>MATH 005B</strong><br>Single Variable Calculus II</td><td>5.0</td><td><strong>MATH 31B</strong><br>Integration and Infinite Series</td></tr>
-    <tr><td><strong>MATH 005BE</strong><br>Single Variable Calculus II with Embedded Support</td><td>5.5</td><td><strong>MATH 31B</strong><br>Integration and Infinite Series</td></tr>
-    <tr><td><strong>MATH 005BH</strong><br>Honors Single Variable Calculus II</td><td>5.0</td><td><strong>MATH 31B</strong><br>Integration and Infinite Series</td></tr>
-    <tr><td><strong>MATH 005C</strong><br>Multivariable Calculus</td><td>5.0</td><td><strong>MATH 32A</strong><br>Calculus of Several Variables</td></tr>
-    <tr><td><strong>MATH 005C</strong><br>Multivariable Calculus</td><td>5.0</td><td><strong>MATH 32B</strong><br>Calculus of Several Variables</td></tr>
-    <tr><td><strong>MATH 005CH</strong><br>Honors Multivariable Calculus</td><td>5.0</td><td><strong>MATH 32A</strong><br>Calculus of Several Variables</td></tr>
-    <tr><td><strong>MATH 005CH</strong><br>Honors Multivariable Calculus</td><td>5.0</td><td><strong>MATH 32B</strong><br>Calculus of Several Variables</td></tr>
-    <tr><td><strong>MATH 010</strong><br>Linear Algebra and Applications</td><td>4.0</td><td><strong>MATH 33A</strong><br>Linear Algebra and Applications</td></tr>
-    <tr><td><strong>MATH 010H</strong><br>Honors Linear Algebra and Applications</td><td>4.0</td><td><strong>MATH 33A</strong><br>Linear Algebra and Applications</td></tr>
-    <tr><td><strong>MATH 022</strong><br>Discrete Mathematics</td><td>4.0</td><td><strong>MATH 61</strong><br>Introduction to Discrete Structures</td></tr>
-    <tr><td><strong>MATH 055</strong><br>Differential Equations</td><td>4.0</td><td><strong>MATH 33B</strong><br>Differential Equations</td></tr>
-    <tr><td><strong>MATH 055H</strong><br>Honors Differential Equations</td><td>4.0</td><td><strong>MATH 33B</strong><br>Differential Equations</td></tr>
-    <tr><td><strong>PHIL 025</strong><br>Introduction to Critical Thinking</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>PHIL 025H</strong><br>Honors Critical Thinking</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>PHSC 002</strong><br>Scientific Method as Critical Thinking</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>PHYS 008A</strong><br>Physics for Scientists and Engineers I: Mechanics</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>PHYS 008B</strong><br>Physics for Scientists and Engineers II: Waves, Electricity &amp; Magnetism</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>PHYS 008C</strong><br>Physics for Scientists and Engineers III: Thermodynamics, Optics, and Modern Physics</td><td>5.0</td><td>—</td></tr>
+    <tr><td><strong>MATH 31A</strong><br>Differential and Integral Calculus</td><td><strong>MATH 005A or MATH 005AH or MATH 005AE</strong><br><strong>MATH 005A</strong> Single Variable Calculus I (5.0 units)<br><strong>MATH 005AH</strong> Honors Single Variable Calculus I (5.0 units)<br><strong>MATH 005AE</strong> Single Variable Calculus I with Embedded Support (5.5 units)</td><td></td></tr>
+    <tr><td><strong>MATH 31B</strong><br>Integration and Infinite Series</td><td><strong>MATH 005B or MATH 005BH or MATH 005BE</strong><br><strong>MATH 005B</strong> Single Variable Calculus II (5.0 units)<br><strong>MATH 005BH</strong> Honors Single Variable Calculus II (5.0 units)<br><strong>MATH 005BE</strong> Single Variable Calculus II with Embedded Support (5.5 units)</td><td></td></tr>
+    <tr><td><strong>MATH 32A</strong><br>Calculus of Several Variables</td><td><strong>MATH 005C or MATH 005CH</strong><br><strong>MATH 005C</strong> Multivariable Calculus (5.0 units)<br><strong>MATH 005CH</strong> Honors Multivariable Calculus (5.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 32B</strong><br>Calculus of Several Variables</td><td><strong>MATH 005C or MATH 005CH</strong><br><strong>MATH 005C</strong> Multivariable Calculus (5.0 units)<br><strong>MATH 005CH</strong> Honors Multivariable Calculus (5.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 33A</strong><br>Linear Algebra and Applications</td><td><strong>MATH 010 or MATH 010H</strong><br><strong>MATH 010</strong> Linear Algebra and Applications (4.0 units)<br><strong>MATH 010H</strong> Honors Linear Algebra and Applications (4.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 33B</strong><br>Differential Equations</td><td><strong>MATH 055 or MATH 055H</strong><br><strong>MATH 055</strong> Differential Equations (4.0 units)<br><strong>MATH 055H</strong> Honors Differential Equations (4.0 units)</td><td></td></tr>
+    <tr><td><strong>MATH 61</strong><br>Introduction to Discrete Structures</td><td><strong>MATH 022</strong><br><strong>MATH 022</strong> Discrete Mathematics (4.0 units)</td><td></td></tr>
+    <tr><td><strong>ENGCOMP 3</strong><br>English Composition, Rhetoric, and Language</td><td><strong>ENGL C1000 or ENGL C1000H</strong><br><strong>ENGL C1000</strong> Academic Reading and Writing (4.0 units)<br><strong>ENGL C1000H</strong> Academic Reading and Writing - Honors (4.0 units)</td><td></td></tr>
+    <tr><td><strong>COM SCI 31</strong><br>Introduction to Computer Science I</td><td><strong>CS 003A + CS 003AL</strong><br><strong>CS 003A</strong> Fundamentals of Computer Science II (C++) (3.0 units)<br><strong>CS 003AL</strong> Fundamentals of Computer Science II (C++) Lab (1.0 units)</td><td></td></tr>
+    <tr><td><strong>COM SCI 32</strong><br>Introduction to Computer Science II</td><td><strong>CS 008 + CS 008L</strong><br><strong>CS 008</strong> Fundamentals of Computer Science III (C++) with Data Structures (3.0 units)<br><strong>CS 008L</strong> Fundamentals of Computer Science III (C++) with Data Structures Lab (1.0 units)</td><td></td></tr>
+    <tr><td><strong>COM SCI 33</strong><br>Introduction to Computer Organization</td><td><strong>CS 066 + CS 066L</strong><br><strong>CS 066</strong> Computer Architecture and Assembly Language Programming (3.0 units)<br><strong>CS 066L</strong> Computer Architecture and Assembly Language Programming Lab (1.0 units)</td><td></td></tr>
+    <tr><td><strong>COM SCI M51A</strong><br>Logic Design of Digital Systems</td><td><strong>CS 006</strong><br><strong>CS 006</strong> Introduction to Applied Logic Design (4.0 units)</td><td></td></tr>
+    <tr><td><strong>EC ENGR M16</strong><br>Logic Design of Digital Systems</td><td><strong>CS 006</strong><br><strong>CS 006</strong> Introduction to Applied Logic Design (4.0 units)</td><td></td></tr>
+    <tr><td><strong>English composition courses</strong></td><td><strong>ENGL 001B or ENGL 001BH or ENGL C1001 or ENGL C1001H or PHIL 025 or PHIL 025H or PHSC 002</strong><br><strong>ENGL 001B</strong> Reading and Composition (4.0 units)<br><strong>ENGL 001BH</strong> Honors Reading and Composition (4.0 units)<br><strong>ENGL C1001</strong> Critical Thinking and Writing (4.0 units)<br><strong>ENGL C1001H</strong> Critical Thinking and Writing - Honors (4.0 units)<br><strong>PHIL 025</strong> Introduction to Critical Thinking (3.0 units)<br><strong>PHIL 025H</strong> Honors Critical Thinking (3.0 units)<br><strong>PHSC 002</strong> Scientific Method as Critical Thinking (3.0 units)</td><td></td></tr>
+    <tr><td><strong>Computer programming courses: C++ preferred</strong></td><td><strong>CS 002 or CS 003A</strong><br><strong>CS 002</strong> Fundamentals of Computer Science I (4.0 units)<br><strong>CS 003A</strong> Fundamentals of Computer Science II (C++) (3.0 units)</td><td></td></tr>
+    <tr><td><strong>PHYSICS 1A + PHYSICS 1B + PHYSICS 1C + PHYSICS 4AL + PHYSICS 4BL</strong><br>Physics for Scientists and Engineers: Mechanics; Physics for Scientists and Engineers: Oscillations, Waves, Electric and Magnetic Fields; Physics for Scientists and Engineers: Electrodynamics, Optics, and Special Relativity; Physics Laboratory for Scientists and Engineers: Mechanics; Physics Laboratory for Scientists and Engineers: Electricity and Magnetism</td><td><strong>PHYS 008A + PHYS 008B + PHYS 008C</strong><br><strong>PHYS 008A</strong> Physics for Scientists and Engineers I: Mechanics (5.0 units)<br><strong>PHYS 008B</strong> Physics for Scientists and Engineers II: Waves, Electricity &amp; Magnetism (5.0 units)<br><strong>PHYS 008C</strong> Physics for Scientists and Engineers III: Thermodynamics, Optics, and Modern Physics (5.0 units)</td><td></td></tr>
       </tbody>
     </table>
   </section>
   <section>
     <h2>How to read this table</h2>
     <ul>
-      <li>Each row is one course-to-course articulation from the ASSIST agreement. A community college course can appear in more than one row — taking it once covers each UC course listed.</li>
-      <li>“—” in the UCLA column means the Pasadena City College course satisfies a requirement without a single one-to-one UC course code in this agreement.</li>
-      <li>Some requirements are satisfied by a sequence of courses or by one of several options. The agreement itself states the exact combination — check it on ASSIST.</li>
-      <li>This page is a planning reference, not an admission decision. Completion of these courses does not guarantee admission.</li>
+      <li>Each row is one UCLA course requirement. Pasadena City College courses joined by + must all be taken; courses joined by or are alternatives. Parentheses group courses that belong together.</li>
+      <li>Notes are quoted from the ASSIST agreement. A note can change what a course satisfies — read it before you plan around the row.</li>
+      <li>This page is a planning reference, not an admission decision.</li>
     </ul>
   </section>
   <section>
     <h2>Check your own courses</h2>
-    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html">Transfer-OS course comparison</a>. Then lay them out semester by semester in the <a href="/uc-course">UC Course Planner</a>.</p>
+    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html?cc_name=Pasadena+City+College&amp;major_query=Computer+Science%2FB.S.&amp;targets=UCLA&amp;autorun=1">Transfer-OS course comparison</a>. After you transfer to a UC, you can plan your remaining semesters in the <a href="/uc-course">UC Course Planner</a>.</p>
     <p><a href="/">← Back to UCPlan home</a></p>
   </section>
   <section>
@@ -99,11 +171,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
-  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/uc-course">UC Course Planner</a></p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
+  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>

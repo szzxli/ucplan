@@ -1,6 +1,6 @@
 // Note: this ref allow-list must match the GoatCounter path function in the page loaders.
 (function () {
-  var allowedRefs = ["reddit", "transfer-center", "seo", "x", "x-bio"];
+  var allowedRefs = ["reddit", "transfer-center", "seo", "x", "x-bio", "seo-transfer-copy", "tau-checklist", "zhuanuc-home"];
   var ref = new URLSearchParams(window.location.search).get("ref");
   if (!ref || allowedRefs.indexOf(ref) === -1) return;
   var toolLinks = [
@@ -10,7 +10,7 @@
   // Internal hop links: carry ?ref= to the intermediate page (/transfer-os,
   // /uc-course) so its own ref.js can attach it to the tool link.
   // Without this, ref is lost when a visitor goes home -> tool page -> tool.
-  var internalLinks = ["/transfer-os", "/uc-course", "/uc-transfer-deadline"];
+  var internalLinks = ["/transfer-os", "/uc-course", "/uc-transfer-deadline", "/coverage"];
   document.querySelectorAll("a[href]").forEach(function (link) {
     var href = link.getAttribute("href");
     if (!href) return;

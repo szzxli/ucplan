@@ -22,7 +22,8 @@
   <a class="brand" href="/"><img src="/logo.svg" alt="UCPlan" class="brand-logo"></a>
   <nav>
     <a href="/transfer-os">Transfer-OS</a>
-    <a href="/uc-course">UC Course Planner</a>
+    <a href="/coverage">Coverage</a>
+    <a href="/uc-course">After you transfer</a>
     <a href="/#faq">FAQ</a>
     <a href="/#support">Support</a>
   </nav>
@@ -34,51 +35,137 @@
   </section>
   <section>
     <h2>Course articulations</h2>
-    <p>25 articulated course pair(s) in this agreement.</p>
-    <p>1 UC Davis course(s) in this agreement have no articulated Santa Barbara City College course (ECS 036B).</p>
+    <p>16 of 17 UC Davis course requirements in this agreement have articulated Santa Barbara City College courses.</p>
+    <p>1 UC Davis course requirement(s) have no articulated Santa Barbara City College course (ECS 036B).</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Santa Barbara City College -&gt; UC Davis Computer Science B.S.
+ASSIST agreement 2025-2026, published 2026-05-12
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+MAT 021B — Calculus
+  MATH 150 + MATH 160
+  MATH 150 Calculus with Analytic Geometry I (5.0 units)
+  MATH 160 Calculus with Analytic Geometry II (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+
+MAT 021A — Calculus
+  MATH 150
+  MATH 150 Calculus with Analytic Geometry I (5.0 units)
+
+MAT 021C — Calculus
+  MATH 160 + MATH 200
+  MATH 160 Calculus with Analytic Geometry II (5.0 units)
+  MATH 200 Multivariable Calculus (4.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+
+PHY 009C — Classical Physics
+  PHYS 122
+  PHYS 122 Electricity and Magnetism (5.0 units)
+
+PHY 009B — Classical Physics
+  PHYS 123
+  PHYS 123 Heat, Light and Modern Physics (5.0 units)
+
+PHY 009A — Classical Physics
+  PHYS 121
+  PHYS 121 Mechanics of Solids and Fluids (5.0 units)
+
+ECS 036C — Data Structures, Algorithms, &amp; Programming
+  CS 106
+  CS 106 Theory and Practice II (3.0 units)
+  Note: Course is articulated in more than one agreement but credit can only apply to one
+  Note: Effective next fall, this course will no longer articulate
+
+ECS 036A — Programming &amp; Problem Solving
+  CS 137 or CS 140
+  CS 137 C Programming (3.0 units)
+  CS 140 Object-Oriented Programming Using C++ (4.0 units)
+  Note: CS 140: Effective next fall, this course will no longer articulate
+
+ECS 050 — Computer Organization &amp; Machine-Dependent Programming
+  CS 107
+  CS 107 Computer Architecture &amp; Organization (3.0 units)
+
+ECS 020 — Discrete Mathematics For Computer Science
+  CS 108
+  CS 108 Discrete Structures (4.0 units)
+
+ECS 036B — Software Development &amp; Object-Oriented Programming in C++
+  No course articulated
+
+ECS 020 — Discrete Mathematics For Computer Science
+  CS 108
+  CS 108 Discrete Structures (4.0 units)
+
+ECS 050 — Computer Organization &amp; Machine-Dependent Programming
+  CS 107
+  CS 107 Computer Architecture &amp; Organization (3.0 units)
+
+MAT 022A — Linear Algebra
+  MATH 210
+  MATH 210 Linear Algebra (4.0 units)
+
+CHE 002A + CHE 002B + CHE 002C — General Chemistry; General Chemistry; General Chemistry
+  CHEM 155 + CHEM 156
+  CHEM 155 General Chemistry I (5.0 units)
+  CHEM 156 General Chemistry II (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+BIS 002A + BIS 002B + BIS 002C — Introduction to Biology: Essentials of Life on Earth; Introduction to Biology: Principles of Ecology &amp; Evolution; Introduction to Biology: Biodiversity &amp; the Tree of Life
+  BIOL 101 + BIOL 102 + BIOL 103
+  BIOL 101 Plant Biology (4.0 units)
+  BIOL 102 Animal Biology (5.0 units)
+  BIOL 103 Cell and Molecular Biology (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+ECS 036A + ECS 036B + ECS 036C — Programming &amp; Problem Solving; Software Development &amp; Object-Oriented Programming in C++; Data Structures, Algorithms, &amp; Programming
+  CS 105 + CS 106 + CS 137 + CS 140
+  CS 105 Theory and Practice I (3.0 units)
+  CS 106 Theory and Practice II (3.0 units)
+  CS 137 C Programming (3.0 units)
+  CS 140 Object-Oriented Programming Using C++ (4.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+  Note: Articulates as a sequence only
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/santa-barbara-city-college/uc-davis/computer-science</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
-      <thead><tr><th>Santa Barbara City College course</th><th>Units</th><th>UC Davis course</th></tr></thead>
+      <thead><tr><th>UC Davis course</th><th>Santa Barbara City College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
-    <tr><td><strong>BIOL 101</strong><br>Plant Biology</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>BIOL 102</strong><br>Animal Biology</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>BIOL 103</strong><br>Cell and Molecular Biology</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>CHEM 155</strong><br>General Chemistry I</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>CHEM 156</strong><br>General Chemistry II</td><td>5.0</td><td>—</td></tr>
-    <tr><td><strong>CS 105</strong><br>Theory and Practice I</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>CS 106</strong><br>Theory and Practice II</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>CS 106</strong><br>Theory and Practice II</td><td>3.0</td><td><strong>ECS 036C</strong><br>Data Structures, Algorithms, &amp; Programming</td></tr>
-    <tr><td><strong>CS 107</strong><br>Computer Architecture &amp; Organization</td><td>3.0</td><td><strong>ECS 050</strong><br>Computer Organization &amp; Machine-Dependent Programming</td></tr>
-    <tr><td><strong>CS 107</strong><br>Computer Architecture &amp; Organization</td><td>3.0</td><td><strong>ECS 050</strong><br>Computer Organization &amp; Machine-Dependent Programming</td></tr>
-    <tr><td><strong>CS 108</strong><br>Discrete Structures</td><td>4.0</td><td><strong>ECS 020</strong><br>Discrete Mathematics For Computer Science</td></tr>
-    <tr><td><strong>CS 108</strong><br>Discrete Structures</td><td>4.0</td><td><strong>ECS 020</strong><br>Discrete Mathematics For Computer Science</td></tr>
-    <tr><td><strong>CS 137</strong><br>C Programming</td><td>3.0</td><td>—</td></tr>
-    <tr><td><strong>CS 137</strong><br>C Programming</td><td>3.0</td><td><strong>ECS 036A</strong><br>Programming &amp; Problem Solving</td></tr>
-    <tr><td><strong>CS 140</strong><br>Object-Oriented Programming Using C++</td><td>4.0</td><td>—</td></tr>
-    <tr><td><strong>CS 140</strong><br>Object-Oriented Programming Using C++</td><td>4.0</td><td><strong>ECS 036A</strong><br>Programming &amp; Problem Solving</td></tr>
-    <tr><td><strong>MATH 150</strong><br>Calculus with Analytic Geometry I</td><td>5.0</td><td><strong>MAT 021A</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 150</strong><br>Calculus with Analytic Geometry I</td><td>5.0</td><td><strong>MAT 021B</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 160</strong><br>Calculus with Analytic Geometry II</td><td>5.0</td><td><strong>MAT 021B</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 160</strong><br>Calculus with Analytic Geometry II</td><td>5.0</td><td><strong>MAT 021C</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 200</strong><br>Multivariable Calculus</td><td>4.0</td><td><strong>MAT 021C</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 210</strong><br>Linear Algebra</td><td>4.0</td><td><strong>MAT 022A</strong><br>Linear Algebra</td></tr>
-    <tr><td><strong>PHYS 121</strong><br>Mechanics of Solids and Fluids</td><td>5.0</td><td><strong>PHY 009A</strong><br>Classical Physics</td></tr>
-    <tr><td><strong>PHYS 122</strong><br>Electricity and Magnetism</td><td>5.0</td><td><strong>PHY 009C</strong><br>Classical Physics</td></tr>
-    <tr><td><strong>PHYS 123</strong><br>Heat, Light and Modern Physics</td><td>5.0</td><td><strong>PHY 009B</strong><br>Classical Physics</td></tr>
+    <tr><td><strong>MAT 021B</strong><br>Calculus</td><td><strong>MATH 150 + MATH 160</strong><br><strong>MATH 150</strong> Calculus with Analytic Geometry I (5.0 units)<br><strong>MATH 160</strong> Calculus with Analytic Geometry II (5.0 units)</td><td>Complete entire sequence at same institution prior to transfer</td></tr>
+    <tr><td><strong>MAT 021A</strong><br>Calculus</td><td><strong>MATH 150</strong><br><strong>MATH 150</strong> Calculus with Analytic Geometry I (5.0 units)</td><td></td></tr>
+    <tr><td><strong>MAT 021C</strong><br>Calculus</td><td><strong>MATH 160 + MATH 200</strong><br><strong>MATH 160</strong> Calculus with Analytic Geometry II (5.0 units)<br><strong>MATH 200</strong> Multivariable Calculus (4.0 units)</td><td>Complete entire sequence at same institution prior to transfer</td></tr>
+    <tr><td><strong>PHY 009C</strong><br>Classical Physics</td><td><strong>PHYS 122</strong><br><strong>PHYS 122</strong> Electricity and Magnetism (5.0 units)</td><td></td></tr>
+    <tr><td><strong>PHY 009B</strong><br>Classical Physics</td><td><strong>PHYS 123</strong><br><strong>PHYS 123</strong> Heat, Light and Modern Physics (5.0 units)</td><td></td></tr>
+    <tr><td><strong>PHY 009A</strong><br>Classical Physics</td><td><strong>PHYS 121</strong><br><strong>PHYS 121</strong> Mechanics of Solids and Fluids (5.0 units)</td><td></td></tr>
+    <tr><td><strong>ECS 036C</strong><br>Data Structures, Algorithms, &amp; Programming</td><td><strong>CS 106</strong><br><strong>CS 106</strong> Theory and Practice II (3.0 units)</td><td>Course is articulated in more than one agreement but credit can only apply to one<br>Effective next fall, this course will no longer articulate</td></tr>
+    <tr><td><strong>ECS 036A</strong><br>Programming &amp; Problem Solving</td><td><strong>CS 137 or CS 140</strong><br><strong>CS 137</strong> C Programming (3.0 units)<br><strong>CS 140</strong> Object-Oriented Programming Using C++ (4.0 units)</td><td>CS 140: Effective next fall, this course will no longer articulate</td></tr>
+    <tr><td><strong>ECS 050</strong><br>Computer Organization &amp; Machine-Dependent Programming</td><td><strong>CS 107</strong><br><strong>CS 107</strong> Computer Architecture &amp; Organization (3.0 units)</td><td></td></tr>
+    <tr><td><strong>ECS 020</strong><br>Discrete Mathematics For Computer Science</td><td><strong>CS 108</strong><br><strong>CS 108</strong> Discrete Structures (4.0 units)</td><td></td></tr>
+    <tr><td><strong>ECS 036B</strong><br>Software Development &amp; Object-Oriented Programming in C++</td><td>No course articulated</td><td></td></tr>
+    <tr><td><strong>ECS 020</strong><br>Discrete Mathematics For Computer Science</td><td><strong>CS 108</strong><br><strong>CS 108</strong> Discrete Structures (4.0 units)</td><td></td></tr>
+    <tr><td><strong>ECS 050</strong><br>Computer Organization &amp; Machine-Dependent Programming</td><td><strong>CS 107</strong><br><strong>CS 107</strong> Computer Architecture &amp; Organization (3.0 units)</td><td></td></tr>
+    <tr><td><strong>MAT 022A</strong><br>Linear Algebra</td><td><strong>MATH 210</strong><br><strong>MATH 210</strong> Linear Algebra (4.0 units)</td><td></td></tr>
+    <tr><td><strong>CHE 002A + CHE 002B + CHE 002C</strong><br>General Chemistry; General Chemistry; General Chemistry</td><td><strong>CHEM 155 + CHEM 156</strong><br><strong>CHEM 155</strong> General Chemistry I (5.0 units)<br><strong>CHEM 156</strong> General Chemistry II (5.0 units)</td><td>Complete entire sequence at same institution prior to transfer<br>Articulates as a sequence only</td></tr>
+    <tr><td><strong>BIS 002A + BIS 002B + BIS 002C</strong><br>Introduction to Biology: Essentials of Life on Earth; Introduction to Biology: Principles of Ecology &amp; Evolution; Introduction to Biology: Biodiversity &amp; the Tree of Life</td><td><strong>BIOL 101 + BIOL 102 + BIOL 103</strong><br><strong>BIOL 101</strong> Plant Biology (4.0 units)<br><strong>BIOL 102</strong> Animal Biology (5.0 units)<br><strong>BIOL 103</strong> Cell and Molecular Biology (5.0 units)</td><td>Complete entire sequence at same institution prior to transfer<br>Articulates as a sequence only</td></tr>
+    <tr><td><strong>ECS 036A + ECS 036B + ECS 036C</strong><br>Programming &amp; Problem Solving; Software Development &amp; Object-Oriented Programming in C++; Data Structures, Algorithms, &amp; Programming</td><td><strong>CS 105 + CS 106 + CS 137 + CS 140</strong><br><strong>CS 105</strong> Theory and Practice I (3.0 units)<br><strong>CS 106</strong> Theory and Practice II (3.0 units)<br><strong>CS 137</strong> C Programming (3.0 units)<br><strong>CS 140</strong> Object-Oriented Programming Using C++ (4.0 units)</td><td>Complete entire sequence at same institution prior to transfer<br>Articulates as a sequence only</td></tr>
       </tbody>
     </table>
   </section>
   <section>
     <h2>How to read this table</h2>
     <ul>
-      <li>Each row is one course-to-course articulation from the ASSIST agreement. A community college course can appear in more than one row — taking it once covers each UC course listed.</li>
-      <li>“—” in the UC Davis column means the Santa Barbara City College course satisfies a requirement without a single one-to-one UC course code in this agreement.</li>
-      <li>Some requirements are satisfied by a sequence of courses or by one of several options. The agreement itself states the exact combination — check it on ASSIST.</li>
-      <li>This page is a planning reference, not an admission decision. Completion of these courses does not guarantee admission.</li>
+      <li>Each row is one UC Davis course requirement. Santa Barbara City College courses joined by + must all be taken; courses joined by or are alternatives. Parentheses group courses that belong together.</li>
+      <li>Notes are quoted from the ASSIST agreement. A note can change what a course satisfies — read it before you plan around the row.</li>
+      <li>This page is a planning reference, not an admission decision.</li>
     </ul>
   </section>
   <section>
     <h2>Check your own courses</h2>
-    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html">Transfer-OS course comparison</a>. Then lay them out semester by semester in the <a href="/uc-course">UC Course Planner</a>.</p>
+    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html?cc_name=Santa+Barbara+City+College&amp;major_query=Computer+Science+B.S.&amp;targets=UC+Davis&amp;autorun=1">Transfer-OS course comparison</a>. After you transfer to a UC, you can plan your remaining semesters in the <a href="/uc-course">UC Course Planner</a>.</p>
     <p><a href="/">← Back to UCPlan home</a></p>
   </section>
   <section>
@@ -88,11 +175,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
-  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/uc-course">UC Course Planner</a></p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
+  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>

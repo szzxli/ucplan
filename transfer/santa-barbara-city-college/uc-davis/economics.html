@@ -22,7 +22,8 @@
   <a class="brand" href="/"><img src="/logo.svg" alt="UCPlan" class="brand-logo"></a>
   <nav>
     <a href="/transfer-os">Transfer-OS</a>
-    <a href="/uc-course">UC Course Planner</a>
+    <a href="/coverage">Coverage</a>
+    <a href="/uc-course">After you transfer</a>
     <a href="/#faq">FAQ</a>
     <a href="/#support">Support</a>
   </nav>
@@ -34,36 +35,69 @@
   </section>
   <section>
     <h2>Course articulations</h2>
-    <p>11 articulated course pair(s) in this agreement.</p>
+    <p>6 of 6 UC Davis course requirements in this agreement have articulated Santa Barbara City College courses.</p>
+    <p><button type="button" id="copy-course-list">Copy course list</button></p>
+    <textarea id="copy-course-list-text" hidden readonly>Santa Barbara City College -&gt; UC Davis Economics A.B.
+ASSIST agreement 2025-2026, published 2026-07-01
+Courses joined by + must all be taken; courses joined by or are alternatives.
+
+STA 013 — Elementary Statistics
+  PSY 150 or SOC 125 or STAT C1000
+  PSY 150 Statistics for the Behavioral Sciences (4.0 units)
+  SOC 125 Introduction to Statistics in Sociology (4.0 units)
+  STAT C1000 Introduction to Statistics (4.0 units)
+
+MAT 021A — Calculus
+  MATH 150
+  MATH 150 Calculus with Analytic Geometry I (5.0 units)
+
+MAT 021B — Calculus
+  MATH 150 + MATH 160
+  MATH 150 Calculus with Analytic Geometry I (5.0 units)
+  MATH 160 Calculus with Analytic Geometry II (5.0 units)
+  Note: Complete entire sequence at same institution prior to transfer
+
+MAT 017A — Calculus for Biology &amp; Medicine
+  MATH 130
+  MATH 130 Calculus for Biological Sciences, Social Sciences and Business I (5.0 units)
+  Note: Effective next fall, this course will no longer articulate
+
+ECN 001B — Principles of Macroeconomics
+  ECON 102 or ECON 102H
+  ECON 102 Macroeconomics (3.0 units)
+  ECON 102H Macroeconomics, Honors (4.0 units)
+
+ECN 001A — Principles of Microeconomics
+  ECON 101 or ECON 101H
+  ECON 101 Microeconomics (3.0 units)
+  ECON 101H Microeconomics, Honors (4.0 units)
+
+Unofficial planning aid. UCPlan is not affiliated with the University of California or ASSIST. Confirm every course against the official ASSIST agreement before you rely on it. Nothing here guarantees admission.
+Source: https://ucplan.org/transfer/santa-barbara-city-college/uc-davis/economics</textarea>
+    <script>(function(){var b=document.getElementById('copy-course-list'),t=document.getElementById('copy-course-list-text');if(!b||!t)return;b.addEventListener('click',function(){function done(){if(window.goatcounter&&typeof window.goatcounter.count==='function'){window.goatcounter.count({event:true,title:'transfer-list-copy'})}var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},2000)}function fallback(){t.removeAttribute('hidden');t.select();try{document.execCommand('copy');done()}catch(e){}t.setAttribute('hidden','')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,fallback)}else{fallback()}})})();</script>
     <table class="data">
-      <thead><tr><th>Santa Barbara City College course</th><th>Units</th><th>UC Davis course</th></tr></thead>
+      <thead><tr><th>UC Davis course</th><th>Santa Barbara City College courses</th><th>ASSIST notes</th></tr></thead>
       <tbody>
-    <tr><td><strong>ECON 101</strong><br>Microeconomics</td><td>3.0</td><td><strong>ECN 001A</strong><br>Principles of Microeconomics</td></tr>
-    <tr><td><strong>ECON 101H</strong><br>Microeconomics, Honors</td><td>4.0</td><td><strong>ECN 001A</strong><br>Principles of Microeconomics</td></tr>
-    <tr><td><strong>ECON 102</strong><br>Macroeconomics</td><td>3.0</td><td><strong>ECN 001B</strong><br>Principles of Macroeconomics</td></tr>
-    <tr><td><strong>ECON 102H</strong><br>Macroeconomics, Honors</td><td>4.0</td><td><strong>ECN 001B</strong><br>Principles of Macroeconomics</td></tr>
-    <tr><td><strong>MATH 130</strong><br>Calculus for Biological Sciences, Social Sciences and Business I</td><td>5.0</td><td><strong>MAT 017A</strong><br>Calculus for Biology &amp; Medicine</td></tr>
-    <tr><td><strong>MATH 150</strong><br>Calculus with Analytic Geometry I</td><td>5.0</td><td><strong>MAT 021A</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 150</strong><br>Calculus with Analytic Geometry I</td><td>5.0</td><td><strong>MAT 021B</strong><br>Calculus</td></tr>
-    <tr><td><strong>MATH 160</strong><br>Calculus with Analytic Geometry II</td><td>5.0</td><td><strong>MAT 021B</strong><br>Calculus</td></tr>
-    <tr><td><strong>PSY 150</strong><br>Statistics for the Behavioral Sciences</td><td>4.0</td><td><strong>STA 013</strong><br>Elementary Statistics</td></tr>
-    <tr><td><strong>SOC 125</strong><br>Introduction to Statistics in Sociology</td><td>4.0</td><td><strong>STA 013</strong><br>Elementary Statistics</td></tr>
-    <tr><td><strong>STAT C1000</strong><br>Introduction to Statistics</td><td>4.0</td><td><strong>STA 013</strong><br>Elementary Statistics</td></tr>
+    <tr><td><strong>STA 013</strong><br>Elementary Statistics</td><td><strong>PSY 150 or SOC 125 or STAT C1000</strong><br><strong>PSY 150</strong> Statistics for the Behavioral Sciences (4.0 units)<br><strong>SOC 125</strong> Introduction to Statistics in Sociology (4.0 units)<br><strong>STAT C1000</strong> Introduction to Statistics (4.0 units)</td><td></td></tr>
+    <tr><td><strong>MAT 021A</strong><br>Calculus</td><td><strong>MATH 150</strong><br><strong>MATH 150</strong> Calculus with Analytic Geometry I (5.0 units)</td><td></td></tr>
+    <tr><td><strong>MAT 021B</strong><br>Calculus</td><td><strong>MATH 150 + MATH 160</strong><br><strong>MATH 150</strong> Calculus with Analytic Geometry I (5.0 units)<br><strong>MATH 160</strong> Calculus with Analytic Geometry II (5.0 units)</td><td>Complete entire sequence at same institution prior to transfer</td></tr>
+    <tr><td><strong>MAT 017A</strong><br>Calculus for Biology &amp; Medicine</td><td><strong>MATH 130</strong><br><strong>MATH 130</strong> Calculus for Biological Sciences, Social Sciences and Business I (5.0 units)</td><td>Effective next fall, this course will no longer articulate</td></tr>
+    <tr><td><strong>ECN 001B</strong><br>Principles of Macroeconomics</td><td><strong>ECON 102 or ECON 102H</strong><br><strong>ECON 102</strong> Macroeconomics (3.0 units)<br><strong>ECON 102H</strong> Macroeconomics, Honors (4.0 units)</td><td></td></tr>
+    <tr><td><strong>ECN 001A</strong><br>Principles of Microeconomics</td><td><strong>ECON 101 or ECON 101H</strong><br><strong>ECON 101</strong> Microeconomics (3.0 units)<br><strong>ECON 101H</strong> Microeconomics, Honors (4.0 units)</td><td></td></tr>
       </tbody>
     </table>
   </section>
   <section>
     <h2>How to read this table</h2>
     <ul>
-      <li>Each row is one course-to-course articulation from the ASSIST agreement. A community college course can appear in more than one row — taking it once covers each UC course listed.</li>
-      <li>“—” in the UC Davis column means the Santa Barbara City College course satisfies a requirement without a single one-to-one UC course code in this agreement.</li>
-      <li>Some requirements are satisfied by a sequence of courses or by one of several options. The agreement itself states the exact combination — check it on ASSIST.</li>
-      <li>This page is a planning reference, not an admission decision. Completion of these courses does not guarantee admission.</li>
+      <li>Each row is one UC Davis course requirement. Santa Barbara City College courses joined by + must all be taken; courses joined by or are alternatives. Parentheses group courses that belong together.</li>
+      <li>Notes are quoted from the ASSIST agreement. A note can change what a course satisfies — read it before you plan around the row.</li>
+      <li>This page is a planning reference, not an admission decision.</li>
     </ul>
   </section>
   <section>
     <h2>Check your own courses</h2>
-    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html">Transfer-OS course comparison</a>. Then lay them out semester by semester in the <a href="/uc-course">UC Course Planner</a>.</p>
+    <p>Compare the courses you have taken (or plan to take) against all six UC campuses at once: <a href="https://szzxli.github.io/transfer-os/mobile/www/compare.html?cc_name=Santa+Barbara+City+College&amp;major_query=Economics+A.B.&amp;targets=UC+Davis&amp;autorun=1">Transfer-OS course comparison</a>. After you transfer to a UC, you can plan your remaining semesters in the <a href="/uc-course">UC Course Planner</a>.</p>
     <p><a href="/">← Back to UCPlan home</a></p>
   </section>
   <section>
@@ -73,11 +107,11 @@
 </main>
 <footer>
   <p>UCPlan is an independent project. Not affiliated with the University of California or ASSIST. Nothing on this site guarantees admission.</p>
-  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, or x-bio) is included in the counted page path.</p>
-  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/uc-course">UC Course Planner</a></p>
+  <p>Privacy: page views are counted with GoatCounter, a cookie-free counter; no personal data is collected. An allow-listed referral tag (?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy) is included in the counted page path.</p>
+  <p><a href="/">Home</a> · <a href="/transfer-os">Transfer-OS</a> · <a href="/coverage">Coverage</a> · <a href="/uc-course">UC Course Planner</a></p>
 </footer>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 </body>
 </html>
