@@ -47,6 +47,21 @@
       <a class="btn" id="icsBtn" href="/uc-transfer-deadlines.ics" download data-i18n="deadline.ics.btn">Add to calendar (.ics)</a>
     </div>
     <p data-i18n="deadline.ics.note">Downloads a calendar file with the three dates above. Each date carries a reminder 3 days before, set inside the file. No sign-up.</p>
+    <p>Already applied? <a href="/uc-transfer-deadline?ref=tau-checklist#tau-checklist">See the Transfer Academic Update checklist</a> below.</p>
+  </section>
+
+
+  <section id="tau-checklist">
+    <h2>After you apply: the Transfer Academic Update</h2>
+    <p>The Transfer Academic Update (TAU) is a required follow-up for UC transfer applicants. A short checklist:</p>
+    <ul>
+      <li><strong>Required even if nothing changed.</strong> File the TAU even if your fall grades were already complete when you applied.</li>
+      <li><strong>Opens December 15, 2026.</strong> Do not wait until January to start it.</li>
+      <li><strong>Priority deadline: January 31, 2027.</strong></li>
+      <li><strong>Report final fall 2026 grades</strong> and your planned coursework through summer 2027.</li>
+      <li><strong>Something changed or was left out?</strong> A course left off your application, a missing prerequisite, an added or dropped course, a grade below C, or attending another college after you applied can be added or explained in the TAU.</li>
+    </ul>
+    <p>Source: <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/dates-and-deadlines.html">UC Admissions: Dates &amp; deadlines</a> and <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/after-you-apply/transfer-academic-update.html">UC Admissions: Transfer academic update</a>.</p>
   </section>
 
   <section>
@@ -62,11 +77,6 @@
     <p>Source: <a href="https://admission.universityofcalifornia.edu/admission-requirements/transfer-requirements/uc-transfer-programs/transfer-admission-guarantee-tag.html">UC Admissions: Transfer Admission Guarantee (TAG)</a>. Campus GPA minimums are listed on our <a href="/tag-gpa-by-campus">TAG GPA by campus</a> page, taken from the official TAG matrix. If a campus did not approve your TAG, the <a href="/tag-not-approved">TAG not approved</a> checklist says what that does and does not mean.</p>
   </section>
 
-  <section>
-    <h2>After you apply: the Transfer Academic Update</h2>
-    <p>The Transfer Academic Update (TAU) opens December 15, 2026. The priority deadline is January 31, 2027. UC uses it so you can report final fall grades and in-progress or planned coursework.</p>
-    <p>Source: <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/dates-and-deadlines.html">UC Admissions: Dates &amp; deadlines</a> and <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/after-you-apply/transfer-academic-update.html">UC Admissions: Transfer academic update</a>.</p>
-  </section>
 
   <section>
     <h2>About this page</h2>
@@ -84,7 +94,7 @@
 <script src="ref.js" defer></script>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
-    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
+    (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link","tau-checklist"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
 <script>
 /* "Add to calendar": counts a GoatCounter event (ics-download) on click. The .ics file itself carries the 3-day-before alarms; nothing is sent anywhere. */
 (function () {
