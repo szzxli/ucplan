@@ -1,4 +1,4 @@
-var CACHE = 'ucplan-v33';
+var CACHE = 'ucplan-v34';
 var FILES = ['/', '/transfer-os', '/uc-course', '/coverage', '/counselors', '/uc-transfer-deadline', '/uc-transfer-deadlines.ics', '/tag-not-approved', 'styles.css', 'app.js', 'i18n.js', 'coverage.js', 'coverage.json', 'ucc-majors.json', 'manifest.webmanifest', 'favicon.svg', 'logo.svg', 'lang/en.json', 'lang/es.json', 'lang/zh-CN.json', 'lang/zh-TW.json', 'lang/ko.json', 'lang/ja.json'];
 self.addEventListener('install', function (e) {
   self.skipWaiting();
