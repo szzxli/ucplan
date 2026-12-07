@@ -1,12 +1,15 @@
 // The production Pages alias (ucplan.pages.dev) serves the same site as
-// https://ucplan.org. Send it to the custom domain. Branch and commit
-// previews are other hostnames (*.ucplan.pages.dev) and stay put.
+// https://ucplan.org. Send it to the custom domain. www.ucplan.org should
+// also land on the apex (once the www custom domain / DNS record exists).
+// Branch and commit previews are other hostnames (*.ucplan.pages.dev)
+// and stay put.
 var PRODUCTION_ALIAS = "ucplan.pages.dev";
+var CANONICAL_HOST = "ucplan.org";
 
 export async function onRequest(context) {
   var url = new URL(context.request.url);
-  if (url.hostname === PRODUCTION_ALIAS) {
-    url.hostname = "ucplan.org";
+  if (url.hostname === PRODUCTION_ALIAS || url.hostname === "www.ucplan.org") {
+    url.hostname = CANONICAL_HOST;
     url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
