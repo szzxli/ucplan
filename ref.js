@@ -1,6 +1,6 @@
 // Note: this ref allow-list must match the GoatCounter path function in the page loaders.
 (function () {
-  var allowedRefs = ["reddit", "transfer-center", "seo", "x", "x-bio", "seo-transfer-copy", "tau-checklist", "tau-x", "tau-reddit", "tau-email", "zhuanuc-home"];
+  var allowedRefs = ["reddit", "transfer-center", "seo", "x", "x-bio", "seo-transfer-copy", "tau-checklist", "tau-x", "tau-reddit", "tau-email", "zhuanuc-home", "berkeley-map"];
   var ref = new URLSearchParams(window.location.search).get("ref");
   if (!ref || allowedRefs.indexOf(ref) === -1) return;
   var toolLinks = [
