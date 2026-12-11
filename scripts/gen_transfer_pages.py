@@ -362,9 +362,9 @@ COPY_SCRIPT = """<script>(function(){var b=document.getElementById('copy-course-
 # privacy footer text). The generator keeps transfer pages in sync on
 # every regeneration; root pages, ref.js, and lang files are edited to match.
 REF_OLD_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"]'
-REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"]'
+REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link","linkedin","bsky"]'
 REF_OLD_PRIVACY = "(?ref=reddit, transfer-center, seo, x, or x-bio)"
-REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, seo-transfer-copy, plan-link, or zhuanuc-home)"
+REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, seo-transfer-copy, plan-link, zhuanuc-home, linkedin, or bsky)"
 
 
 # --------------------------------------------------------------------------
