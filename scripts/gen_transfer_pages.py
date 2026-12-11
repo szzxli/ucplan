@@ -364,7 +364,7 @@ COPY_SCRIPT = """<script>(function(){var b=document.getElementById('copy-course-
 REF_OLD_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy"]'
 REF_NEW_ARRAY = 'var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link"]'
 REF_OLD_PRIVACY = "(?ref=reddit, transfer-center, seo, x, or x-bio)"
-REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, or seo-transfer-copy)"
+REF_NEW_PRIVACY = "(?ref=reddit, transfer-center, seo, x, x-bio, seo-transfer-copy, plan-link, or zhuanuc-home)"
 
 
 # --------------------------------------------------------------------------
