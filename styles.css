@@ -484,3 +484,8 @@ ul.majs li { break-inside: avoid; margin: 3px 0; overflow-wrap: anywhere; }
 .deadline-glance caption{text-align:left;font-weight:600;margin-bottom:6px}
 .deadline-glance th,.deadline-glance td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.12);vertical-align:top}
 .deadline-glance th{font-weight:500;width:45%}
+
+/* Homepage TAU note: outline button to the TAU checklist (secondary, so the hero keeps the one primary button) */
+.deadline-note p.deadline-cta { margin: 12px 0 10px; }
+.deadline-note .deadline-cta .btn { text-decoration: none; }
+.deadline-note p.deadline-links { font-size: .92rem; }

@@ -47,9 +47,8 @@
 <main>
   <aside class="deadline-note">
     <p data-i18n="index.deadline.body">The Transfer Academic Update (TAU) opened December 15; the priority deadline is January 31. If you applied for fall 2027, log in and update your application even if nothing has changed. Filing the TAU is not an admission decision.</p>
-    <p><a data-i18n="index.deadline.link" href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/dates-and-deadlines.html">Official dates on the UC Admissions site</a></p>
-    <p><a href="/uc-transfer-deadline?ref=tau-checklist#tau-checklist">Transfer Academic Update checklist and UC deadlines</a></p>
-    <p><a data-i18n="index.faq.a3denied" href="/tag-not-approved">If your TAG was not approved</a></p>
+    <p class="deadline-cta"><a class="btn secondary" id="homeTauBtn" href="/uc-transfer-deadline?ref=tau-checklist#tau-checklist">Transfer Academic Update checklist and UC deadlines</a></p>
+    <p class="deadline-links"><a data-i18n="index.deadline.link" href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-transfer/dates-and-deadlines.html">Official dates on the UC Admissions site</a> · <a data-i18n="index.faq.a3denied" href="/tag-not-approved">If your TAG was not approved</a></p>
   </aside>
   <section class="hero home-hero">
     <h1 data-i18n="index.hero.title">Plan your path from community college to UC.</h1>
@@ -246,6 +245,19 @@
 <script src="i18n.js"></script>
 <script src="coverage.js" defer></script>
   <script src="ref.js" defer></script>
+<script>
+/* Homepage TAU note button: counts a GoatCounter event (home-tau-checklist) on click. */
+(function () {
+  var a = document.getElementById('homeTauBtn');
+  if (!a) { return; }
+  a.addEventListener('click', function () {
+    if (window.gcSkip) { return; }
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ event: true, title: 'home-tau-checklist' });
+    }
+  });
+})();
+</script>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
     (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link","zhuanuc-home","linkedin","bsky"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>
