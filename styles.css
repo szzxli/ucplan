@@ -478,3 +478,9 @@ ul.majs li { break-inside: avoid; margin: 3px 0; overflow-wrap: anywhere; }
   table.data th, table.data td { padding: 7px 6px; overflow-wrap: anywhere; word-break: normal; }
   table.data td:first-child { white-space: normal; }
 }
+
+/* Deadline page: compact "at a glance" table near the top */
+.deadline-glance{border-collapse:collapse;margin:12px 0;width:100%;max-width:640px;font-size:.95rem}
+.deadline-glance caption{text-align:left;font-weight:600;margin-bottom:6px}
+.deadline-glance th,.deadline-glance td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.12);vertical-align:top}
+.deadline-glance th{font-weight:500;width:45%}
