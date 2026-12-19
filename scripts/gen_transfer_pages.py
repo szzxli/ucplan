@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate the /transfer/ articulation pages from ASSIST agreement data.
 
-Each page under transfer/<college>/<uc>/<major>.html keeps its URL, head,
-header, footer, and GoatCounter loader; only the articulation table, the
-"How to read this table" bullets, and the agreement published date are
-rewritten, from the ASSIST JSON API (the public source the project already
-pulls; see transfer-os scrapers/ASSIST_NOTES.md).
+Each page under transfer/<college>/<uc>/<major>.html keeps its URL, canonical,
+header, footer, and GoatCounter loader. The generator rewrites the meta
+description and og:description, the articulation table, the "How to read
+this table" bullets, and the agreement published date, from the ASSIST JSON
+API (the public source the project already pulls; see transfer-os
+scrapers/ASSIST_NOTES.md).
 
 Rendering (agent-hq #147): one row per UC requirement; CC courses that must
 all be taken joined by "+", alternatives by "or", parentheses where groups
@@ -445,14 +446,80 @@ class Assist:
 # Page rewriting
 # --------------------------------------------------------------------------
 
+# Search snippets truncate near 155 characters. Names vary enough that one
+# fixed sentence cannot stay inside ~130–155 on every page, so the first
+# form that fits is used. Each form still names the college, UC, major, and
+# ASSIST year, and says the page lists which courses transfer.
+META_DESCRIPTION_FORMS = [
+    "See which {cc} courses transfer to {uc} {major} under the {year} ASSIST agreement — required major prep, equivalents, and free transfer check.",
+    "See which {cc} courses transfer to {uc} {major} under the {year} ASSIST agreement — required major prep, equivalents, and a free check.",
+    "See which {cc} courses transfer to {uc} {major} under the {year} ASSIST agreement — major prep, equivalents, and free transfer check.",
+    "See which {cc} courses transfer to {uc} {major} under the {year} ASSIST agreement: major prep, equivalents, and a free check.",
+    "See which {cc} courses transfer to {uc} {major} under {year} ASSIST: required major prep, equivalents, and a free check.",
+    "See which {cc} courses transfer to {uc} {major} ({year} ASSIST): required major prep, equivalents, and a free check.",
+    "See which {cc} courses transfer to {uc} {major} ({year} ASSIST): major prep, equivalents, and a free check.",
+    "See which {cc} courses transfer to {uc} {major} ({year} ASSIST): major prep, equivalents, free check.",
+    "See which {cc} courses transfer to {uc} {major} ({year} ASSIST): prep, equivalents, free check.",
+    "See which {cc} courses transfer to {uc} {major} ({year} ASSIST): major prep and equivalents.",
+    "See which {cc} courses transfer to {uc} {major} ({year}): major prep and equivalents.",
+]
+META_DESCRIPTION_MAX = 155
+META_DESCRIPTION_MIN = 130
+
+
+def meta_description(meta):
+    """Student-facing search snippet for one transfer page, kept within ~155 characters."""
+    chosen = None
+    for form in META_DESCRIPTION_FORMS:
+        text = form.format(**meta)
+        if len(text) <= META_DESCRIPTION_MAX:
+            chosen = text
+            break
+    if chosen is None:
+        chosen = META_DESCRIPTION_FORMS[-1].format(**meta)
+    if not (META_DESCRIPTION_MIN <= len(chosen) <= META_DESCRIPTION_MAX):
+        raise RuntimeError(
+            f"meta description length {len(chosen)} outside {META_DESCRIPTION_MIN}-{META_DESCRIPTION_MAX}: {chosen}"
+        )
+    lowered = chosen.lower()
+    if "guarantee" in lowered or "written by ai" in lowered or "ai-generated" in lowered:
+        raise RuntimeError(f"meta description failed copy rules: {chosen}")
+    return chosen
+
+
+def rewrite_meta_tags(text, meta):
+    """Replace the page meta description and og:description; leave other head tags alone."""
+    desc = esc(meta_description(meta))
+    text, n_desc = re.subn(
+        r'<meta name="description" content="[^"]*">',
+        f'<meta name="description" content="{desc}">',
+        text,
+        count=1,
+    )
+    text, n_og = re.subn(
+        r'<meta property="og:description" content="[^"]*">',
+        f'<meta property="og:description" content="{desc}">',
+        text,
+        count=1,
+    )
+    if n_desc != 1 or n_og != 1:
+        raise RuntimeError(f"meta description rewrite failed ({n_desc}, {n_og})")
+    return text
+
+
 def page_meta(path):
     t = path.read_text(encoding="utf-8")
-    m = re.search(r"Course articulations from (.+?) to (.+?), ASSIST agreement (\d{4}-\d{4}), published (\d{4}-\d{2}-\d{2})", t)
+    m = re.search(r"<title>(.+?) to (.+?) transfer courses \| UCPlan</title>", t)
     if not m:
-        raise RuntimeError(f"cannot parse page meta: {path}")
-    cc, uc_major, year, _published = m.groups()
-    uc = next(u for u in UC_NAMES if uc_major.startswith(u + " "))
-    return {"cc": cc, "uc": uc, "major": uc_major[len(uc) + 1:], "year": year}
+        raise RuntimeError(f"cannot parse page title: {path}")
+    cc, uc_major = m.groups()
+    uc = next((name for name in UC_NAMES if uc_major.startswith(name + " ")), None)
+    if not uc:
+        raise RuntimeError(f"cannot parse UC name from title: {path}")
+    year_m = re.search(r"academic year (\d{4}-\d{4})", t) or re.search(r"ASSIST agreement (\d{4}-\d{4})", t)
+    if not year_m:
+        raise RuntimeError(f"cannot parse agreement year: {path}")
+    return {"cc": cc, "uc": uc, "major": uc_major[len(uc) + 1:], "year": year_m.group(1)}
 
 
 TOOL_BASE = "https://szzxli.github.io/transfer-os/mobile/www/compare.html"
@@ -511,6 +578,7 @@ def render_page(path, data):
         "    </ul>"
     )
     text = path.read_text(encoding="utf-8")
+    text = rewrite_meta_tags(text, meta)
     text = re.sub(r"published \d{4}-\d{2}-\d{2}", f"published {published}", text)
     text, n_tool = re.subn(
         r'href="' + re.escape(TOOL_BASE) + r'(\?[^"]*)?"',

@@ -211,6 +211,81 @@ class CopyPayloadTest(unittest.TestCase):
         self.assertIn("This course must be taken at the university after transfer", text)
 
 
+class MetaDescriptionTest(unittest.TestCase):
+    def sample_meta(self, **overrides):
+        meta = {
+            "cc": "Santa Monica College",
+            "uc": "UCLA",
+            "major": "Psychology/B.A.",
+            "year": "2025-2026",
+        }
+        meta.update(overrides)
+        return meta
+
+    def test_description_names_page_and_fits_snippet_length(self):
+        text = g.meta_description(self.sample_meta())
+        self.assertGreaterEqual(len(text), g.META_DESCRIPTION_MIN)
+        self.assertLessEqual(len(text), g.META_DESCRIPTION_MAX)
+        self.assertIn("Santa Monica College", text)
+        self.assertIn("UCLA", text)
+        self.assertIn("Psychology/B.A.", text)
+        self.assertIn("2025-2026", text)
+        self.assertIn("transfer", text.lower())
+        self.assertNotIn("guarantee", text.lower())
+
+    def test_long_names_still_fit(self):
+        text = g.meta_description(self.sample_meta(
+            cc="Santa Barbara City College",
+            uc="UC San Diego",
+            major="Biology: General Biology B.S.",
+            year="2026-2027",
+        ))
+        self.assertGreaterEqual(len(text), g.META_DESCRIPTION_MIN)
+        self.assertLessEqual(len(text), g.META_DESCRIPTION_MAX)
+        self.assertIn("Santa Barbara City College", text)
+        self.assertIn("UC San Diego", text)
+        self.assertIn("Biology: General Biology B.S.", text)
+        self.assertIn("2026-2027", text)
+
+    def test_rewrite_updates_description_and_og_only(self):
+        html = (
+            '<title>Santa Monica College to UCLA Psychology/B.A. transfer courses | UCPlan</title>\n'
+            '<meta name="description" content="old description">\n'
+            '<link rel="canonical" href="https://ucplan.org/transfer/santa-monica-college/ucla/psychology">\n'
+            '<meta property="og:description" content="old description">\n'
+            "<p>Unofficial — verify with ASSIST before you plan around it.</p>\n"
+        )
+        out = g.rewrite_meta_tags(html, self.sample_meta())
+        desc = g.meta_description(self.sample_meta())
+        self.assertIn(f'<meta name="description" content="{desc}">', out)
+        self.assertIn(f'<meta property="og:description" content="{desc}">', out)
+        self.assertIn('rel="canonical" href="https://ucplan.org/transfer/santa-monica-college/ucla/psychology"', out)
+        self.assertIn("Unofficial — verify with ASSIST before you plan around it.", out)
+        self.assertNotIn("old description", out)
+
+    def test_page_meta_reads_title_and_year(self):
+        root = Path(__file__).resolve().parent.parent
+        path = root / "transfer/santa-monica-college/ucla/psychology.html"
+        meta = g.page_meta(path)
+        self.assertEqual(meta["cc"], "Santa Monica College")
+        self.assertEqual(meta["uc"], "UCLA")
+        self.assertEqual(meta["major"], "Psychology/B.A.")
+        self.assertEqual(meta["year"], "2025-2026")
+
+    def test_every_transfer_page_description_matches_generator(self):
+        root = Path(__file__).resolve().parent.parent
+        pages = sorted(root.glob("transfer/*/*/*.html"))
+        self.assertGreaterEqual(len(pages), 1)
+        for path in pages:
+            meta = g.page_meta(path)
+            expected = g.meta_description(meta)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(f'<meta name="description" content="{g.esc(expected)}">', text, path)
+            self.assertIn(f'<meta property="og:description" content="{g.esc(expected)}">', text, path)
+            self.assertGreaterEqual(len(expected), g.META_DESCRIPTION_MIN, path)
+            self.assertLessEqual(len(expected), g.META_DESCRIPTION_MAX, path)
+
+
 class ToolUrlTest(unittest.TestCase):
     def test_tool_url_carries_page_params(self):
         url = g.tool_url({"cc": "De Anza College", "uc": "UC Berkeley", "major": "Computer Science, B.A."})
