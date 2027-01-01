@@ -47,7 +47,11 @@
       <button type="button" class="btn" id="shareBtn" data-i18n="cns.share.btn">Share with a student</button>
       <a class="btn secondary" href="/coverage" data-i18n="cns.coverage.btn">See the coverage list</a>
     </div>
-    <p style="margin-top:16px;overflow-wrap:anywhere"><span data-i18n="cns.share.label">Share this link:</span> <a href="https://ucplan.org/?ref=transfer-center" style="color:#fffefa">https://ucplan.org/?ref=transfer-center</a></p>
+    <div class="share-college" id="shareCollegeWrap" hidden>
+      <label for="shareCollege" data-i18n="cns.share.college">Community college (optional)</label>
+      <select id="shareCollege"><option value="" data-i18n="cns.share.all">All colleges (general link)</option></select>
+    </div>
+    <p style="margin-top:16px;overflow-wrap:anywhere"><span data-i18n="cns.share.label">Share this link:</span> <a id="shareLink" href="https://ucplan.org/?ref=transfer-center" style="color:#fffefa">https://ucplan.org/?ref=transfer-center</a></p>
   </section>
 
   <section>
@@ -102,6 +106,35 @@
   function label(key) {
     if (window.UCPLAN_I18N && window.UCPLAN_I18N.t) { return window.UCPLAN_I18N.t(key); }
     return key === 'cns.share.copied' ? 'Copied' : 'Share with a student';
+  }
+  var generic = url;
+  var college = document.getElementById('shareCollege');
+  var wrap = document.getElementById('shareCollegeWrap');
+  var link = document.getElementById('shareLink');
+  var colleges = [];
+  fetch('/coverage.json').then(function (r) {
+    if (!r.ok) { throw new Error('coverage unavailable'); }
+    return r.json();
+  }).then(function (data) {
+    if (!data || !Array.isArray(data.colleges) || !college || !wrap || !link) { return; }
+    colleges = data.colleges;
+    colleges.forEach(function (name) {
+      var o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      college.appendChild(o);
+    });
+    wrap.hidden = false;
+  }).catch(function () { /* The general link remains available. */ });
+  if (college) {
+    college.addEventListener('change', function () {
+      var name = college.value;
+      url = name && colleges.indexOf(name) !== -1
+        ? 'https://ucplan.org/?ref=transfer-center&college=' + encodeURIComponent(name) + '#coverage'
+        : generic;
+      link.setAttribute('href', url);
+      link.textContent = url;
+    });
   }
   btn.addEventListener('click', function () {
     function done() {

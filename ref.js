@@ -11,7 +11,7 @@
   // /uc-course) so its own ref.js can attach it to the tool link.
   // Without this, ref is lost when a visitor goes home -> tool page -> tool.
   var internalLinks = ["/transfer-os", "/uc-course", "/uc-transfer-deadline", "/coverage"];
-  document.querySelectorAll("a[href]").forEach(function (link) {
+  function applyRef(link) {
     var href = link.getAttribute("href");
     if (!href) return;
     var isToolLink = toolLinks.some(function (toolLink) {
@@ -26,5 +26,7 @@
       url.searchParams.set("ref", ref);
       link.setAttribute("href", url.toString());
     } catch (e) {}
-  });
+  }
+  window.UCPLAN_APPLY_REF = applyRef;
+  document.querySelectorAll("a[href]").forEach(applyRef);
 })();

@@ -84,6 +84,25 @@
 <script src="app.js"></script>
 <script src="i18n.js"></script>
   <script src="ref.js" defer></script>
+  <script>
+  /* Forward a valid college chosen on the homepage to the Transfer-OS tool. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var name = new URLSearchParams(window.location.search).get('cc_name');
+    if (!name) { return; }
+    var link = document.querySelector('main a[href^="https://szzxli.github.io/transfer-os/mobile/www/compare.html"]');
+    if (!link) { return; }
+    function forward() {
+      var data = window.UCPLAN_COVERAGE;
+      if (!data || data.colleges.indexOf(name) === -1) { return; }
+      var url = new URL(link.getAttribute('href'), window.location.href);
+      url.searchParams.set('cc_name', name);
+      link.setAttribute('href', url.toString());
+      if (window.UCPLAN_APPLY_REF) { window.UCPLAN_APPLY_REF(link); }
+    }
+    forward();
+    document.addEventListener('ucplan:lang', forward);
+  });
+  </script>
 <!-- Privacy-friendly GoatCounter page-view counter; no personal data. -->
   <script>/* GoatCounter loader: test visits are never counted. ?nocount=1 turns counting off in this browser (localStorage skipgc=t, GoatCounter's own flag; ?nocount=0 turns it back on); URLs with v=, cb=, cachebust, _= or nocount are skipped too. Allow-list below must match ref.js. */
     (function(w,d,l){var q=l.search,skip=/[?&](v|cb|_|nocount)=|[?&]cachebust/i.test(q);try{var s=w.localStorage;if(/[?&]nocount=1(&|$)/.test(q))s.setItem('skipgc','t');if(/[?&]nocount=0(&|$)/.test(q))s.removeItem('skipgc');if(s.getItem('skipgc')==='t')skip=true}catch(e){}w.gcSkip=skip;if(skip)return;w.goatcounter={path:function(p){var allowed=["reddit","transfer-center","seo","x","x-bio","seo-transfer-copy","plan-link","tau-checklist","linkedin","bsky"];var ref=null;try{ref=new URLSearchParams(l.search).get("ref")}catch(e){}if(allowed.indexOf(ref)===-1)ref=null;return "/ucplan"+l.pathname+(ref?"?ref="+ref:"")}};var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://szzxli.goatcounter.com/count');(d.head||d.documentElement).appendChild(g)})(window,document,location);</script>

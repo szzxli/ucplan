@@ -37,6 +37,8 @@
     return ys;
   }
 
+  var hops = null;
+  var hopsChanged = false;
   var TOOL_BASE = 'https://szzxli.github.io/transfer-os/mobile/www/compare.html';
   function updateToolLink() {
     var links = document.querySelectorAll('a[href^="https://szzxli.github.io/transfer-os/mobile/www/"]');
@@ -45,6 +47,9 @@
     if (sel.value !== '') {
       var idx = parseInt(sel.value, 10);
       var q = inp.value.trim().toLowerCase();
+      if (!q) {
+        href = TOOL_BASE + '?cc_name=' + encodeURIComponent(cov.colleges[idx]);
+      }
       if (q) {
         for (var i = 0; i < cov.ucs.length; i++) {
           var hits = cov.ucs[i].majors.filter(function (m) {
@@ -59,7 +64,31 @@
         }
       }
     }
-    links.forEach(function (a) { a.setAttribute('href', href); });
+    // Carry the selected college through the homepage's Transfer-OS pages as well.
+    if (!hops) {
+      hops = [];
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var h = a.getAttribute('href');
+        var target = new URL(h, window.location.href);
+          if (target.origin === window.location.origin && target.pathname === '/transfer-os') {
+          hops.push({ link: a, original: h });
+        }
+      });
+    }
+    var selected = sel.value !== '' ? cov.colleges[parseInt(sel.value, 10)] : null;
+    if (selected || hopsChanged) {
+      hops.forEach(function (hop) {
+        var h = selected ? '/transfer-os?cc_name=' + encodeURIComponent(selected) : hop.original;
+        hop.link.setAttribute('href', h);
+        if (window.UCPLAN_APPLY_REF) { window.UCPLAN_APPLY_REF(hop.link); }
+      });
+      hopsChanged = !!selected;
+    }
+    links.forEach(function (a) {
+      a.setAttribute('href', href);
+      // coverage.js rewrites this link, often after ref.js has run
+      if (window.UCPLAN_APPLY_REF) { window.UCPLAN_APPLY_REF(a); }
+    });
   }
 
   function render() {
@@ -115,6 +144,11 @@
     cov = window.UCPLAN_COVERAGE;
     if (!cov) { return; }
     fillColleges();
+    var requested = new URLSearchParams(window.location.search).get('college');
+    if (requested !== null) {
+      var match = cov.colleges.indexOf(requested);
+      if (match !== -1) { sel.value = String(match); }
+    }
     render();
   }
 
